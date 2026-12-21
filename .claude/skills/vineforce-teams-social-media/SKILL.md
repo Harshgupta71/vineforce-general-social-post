@@ -53,19 +53,49 @@ Research and tailor content per platform (never copy-paste identical text across
 
 ---
 
-## 4. Visual & Image Design Guidelines (Vineforce Teams Theme)
+## 4. Competitor Social Media Account Analysis (B2B SaaS Benchmarks)
 
-- **Visual Identity:** Distinct **Vineforce Teams** SaaS product theme—clean light/slate UI surfaces, crisp indigo/blue product accents, modern sans-serif typography, and uncluttered layouts. Keep it visually distinct from Vineforce (enterprise IT/cloud) and Kinsmen (corporate/legal/CA).
-- **No Obvious AI-Generated Look:** Avoid generic AI-style glowing brains, robotic hands, or stock-looking 3D clutter.
-- **Original Screenshots & Genuine Assets:** Use real Vineforce Teams UI screenshots, clean feature callout cards, or real-world hybrid-team workspace photography with the unmodified `Vineforce-Teams-Logo` placed cleanly in a corner.
-- **Platform-Appropriate Dimensions:**
-  - LinkedIn / X / Facebook / Threads / Bluesky: `1200x628` or `1600x900` (16:9 / 1.91:1)
-  - Instagram / Square Feed: `1080x1080` (1:1) or `1080x1350` (4:5)
-- **Storage:** Save the creative alongside `post.md` as `creative.png` (or `.jpg`/`.webp`) inside `posts/vineforce-teams/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/`.
+Before creating or publishing Vineforce Teams content, analyze these 5 Instagram accounts for visual and content benchmarking (without directly copying designs, captions, or concepts):
+
+1. **Desklog** — `https://www.instagram.com/desklog/`
+2. **Srimax Apps** — `https://www.instagram.com/srimaxapps/reels/`
+3. **Pocket HRMS** — `https://www.instagram.com/pockethrms/?hl=en`
+4. **TrackMySquad** — `https://www.instagram.com/trackmysquad/`
+5. **Krowdbase** — `https://www.instagram.com/krowdbase/`
+
+**Study:** creative designs, post layouts & visual presentation, typography & colour combinations, content topics & messaging styles, product/software-focused creatives, infographics & educational posts, promotional & feature-focused posts, Reels/video presentation styles, caption structure & CTA placement, hashtag/keyword strategies, and brand consistency.
+
+**Accessibility Rule:** If an Instagram profile is inaccessible in your environment, use available public posts, screenshots, or user-provided references—**never** claim to have analyzed content you could not access.
 
 ---
 
-## 5. GitHub & Buffer Workflow
+## 5. Image Selection, Photography & Visual Guidelines (Vineforce Teams Theme)
+
+- **Visual Identity:** Distinct **Vineforce Teams** B2B SaaS theme—clean light/slate UI surfaces, crisp indigo/blue product accents, modern sans-serif typography, and uncluttered layouts. Keep visually distinct from Vineforce (enterprise IT/cloud) and Kinsmen (corporate/legal/CA).
+- **Strict Image Restrictions (NEVER Use):**
+  - Personal photographs, employee photographs, staff portraits, or individual team-member images.
+  - Employee celebration photographs, personal lifestyle photographs, or event photographs featuring employees or individuals.
+  - Random stock photographs of people posing in offices.
+  - Fake employee photographs or fictional company events.
+  - Obvious AI-generated visuals (glowing sci-fi brains, robotic hands, cluttered 3D stock).
+- **Preferred Image Types (Prioritize):**
+  1. Original software screenshots and product interfaces.
+  2. Real office interiors and professional workspaces (without identifiable people).
+  3. Product-focused visuals and software dashboards / feature demonstrations.
+  4. Technology and business-related photography, professional desk setups, and workplace objects.
+  5. Abstract but realistic technology visuals, infographics, data visualizations, process illustrations, and workflow diagrams.
+- **Original Screenshots & Product Authenticity:**
+  - Always prioritize original screenshots supplied by the project; never recreate or fabricate software dashboards or modify actual product information.
+  - Keep screenshots readable, accurate, and free of confidential customer information or sensitive data.
+- **B2B SaaS Creative Formats (Rotate Concepts—Avoid Repetitive Templates):**
+  - Feature-focused designs, educational graphics, product-benefit creatives, problem-and-solution designs, industry statistics & infographics, software interface showcases, professional typography-based designs, and technology-focused promotional graphics.
+- **Platform-Appropriate Dimensions:**
+  - LinkedIn (`1200x1200` or `1200x627`), X (`1600x900`), Facebook (`1080x1080`), Instagram Feed (`1080x1080` or `1080x1350`), Instagram Stories (`1080x1920`), Pinterest (`1000x1500`).
+- **Storage:** Save the creative alongside `post.md` as `creative.png` (or `.jpg`/`.webp`) inside `posts/vineforce-teams/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/` with the unmodified `Vineforce-Teams-Logo` placed within safe margins.
+
+---
+
+## 6. GitHub & Buffer Workflow
 
 - Save every post bundle to `posts/vineforce-teams/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md` using `templates/post-template.md`.
 - Set `category: vineforce-teams`, `target_accounts: [PROJECT]`, and `publish_mode: direct` (or `scheduled` with `scheduled_at` when timed).
@@ -73,9 +103,9 @@ Research and tailor content per platform (never copy-paste identical text across
 
 ---
 
-## 6. Continuous Optimization Loop
+## 7. Final Marketing Objective & Continuous Optimization
 
-Act as a Digital Marketing & Social Media Expert—never repeat the exact same formula blindly:
-- Track which hooks (question, stat, mini-story, feature demo) and formats (screenshot vs. comparison card) earn higher clicks/engagement in `index/social-index.json`.
+Build a professional B2B social media presence that communicates product value, builds brand credibility, attracts the right audience, and generates business enquiries. Act as an experienced Social Media Marketing Manager & Creative Director:
+- Track which hooks (question, stat, mini-story, feature demo) and formats (screenshot vs. comparison card vs. infographic) earn higher engagement in `index/social-index.json`.
 - Refresh keyword pools, competitor benchmarks, and trending hashtags monthly.
 - Refine caption structure and CTA placement based on real platform performance.
