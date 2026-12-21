@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:12:45.332Z",
+  "updatedAt": "2026-12-21T09:13:39.453Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -48,6 +48,26 @@
           }
         }
       }
+    },
+    "vineforce/saas-tenant-onboarding-automation": {
+      "slug": "saas-tenant-onboarding-automation",
+      "title": "SaaS Tenant Onboarding: How to Automate Provisioning Without Breaking Isolation",
+      "category": "vineforce",
+      "sourceRepo": "Vineforce/blogs-website",
+      "url": "https://blog.vineforce.net/saas-tenant-onboarding-automation",
+      "publishedDate": "2026-12-18",
+      "file": "posts/vineforce/2026/2026-12/2026-12-18-saas-tenant-onboarding-automation.md",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
+        }
+      },
+      "updatedAt": "2026-12-21T09:13:39.453Z"
     }
   }
 }
