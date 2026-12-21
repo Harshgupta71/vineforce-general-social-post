@@ -5,7 +5,7 @@ source: blog-automation
 source_repo: Vineforce/vineforce-website-new
 blog_url: "https://www.vineforce.net/teams/blogs/employee-time-management-software-guide"
 published_date: 2026-12-19
-updated_at: 2026-12-21T05:53:53.797Z
+updated_at: 2026-12-21T05:54:45.982Z
 accounts:
   DEFAULT:
     linkedin: posted
@@ -14,6 +14,13 @@ accounts:
     threads: pending
     bluesky: pending
     mastodon: pending
+  RAMESH:
+    linkedin: pending
+    x: pending
+    facebook: pending
+    threads: posted
+    bluesky: posted
+    mastodon: posted
 ---
 
 ## LinkedIn

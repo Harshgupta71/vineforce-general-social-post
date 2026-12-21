@@ -5,7 +5,7 @@ source: blog-automation
 source_repo: Vineforce/vineforce-website-new
 blog_url: "https://www.vineforce.net/teams/blogs/task-tracking-tools-guide"
 published_date: 2026-12-18
-updated_at: 2026-12-21T05:54:11.274Z
+updated_at: 2026-12-21T05:54:59.576Z
 accounts:
   DEFAULT:
     linkedin: posted
@@ -14,6 +14,13 @@ accounts:
     threads: pending
     bluesky: pending
     mastodon: pending
+  RAMESH:
+    linkedin: pending
+    x: pending
+    facebook: pending
+    threads: posted
+    bluesky: posted
+    mastodon: posted
 ---
 
 ## LinkedIn
