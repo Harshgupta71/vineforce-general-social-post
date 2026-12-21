@@ -189,7 +189,7 @@ export function updateFrontmatterStatus(filePath, newStatus) {
   return true;
 }
 
-export function resolveMediaUrl(mediaEntry, postAbsPath, repoSlug = process.env.GITHUB_REPOSITORY || 'Harshgupta71/vineforce-general-social-post', branch = 'main') {
+export function resolveMediaUrl(mediaEntry, postAbsPath, repoSlug = process.env.GITHUB_REPOSITORY || 'Vineforce/vineforce-general-social-post', branch = 'main') {
   if (!mediaEntry || typeof mediaEntry !== 'string') return null;
   const trimmed = mediaEntry.trim();
   if (!trimmed) return null;
