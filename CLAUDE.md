@@ -9,7 +9,7 @@ Always load and follow the matching skill for the brand you are creating posts f
 - **Kingsmen:** `.claude/skills/kingsmen-social-media/SKILL.md`
 
 ## Workflow Instructions
-- Always read and follow `docs/social-workflow.md` and `templates/post-template.md`.
+- Always read and follow `.claude/rules/creative-design.md`, `docs/social-workflow.md`, and `templates/post-template.md`.
 - Check `index/social-index.json` before generating new posts to avoid repeating recent topics.
 - Save each post's complete content and creative image together under:
   `posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md` (and `creative.png` when applicable).
