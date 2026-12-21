@@ -1,4 +1,53 @@
 {
-  "updatedAt": null,
-  "posts": {}
+  "updatedAt": "2026-12-21T09:12:45.332Z",
+  "posts": {
+    "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
+      "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
+      "title": "Christmas Greetings from Vineforce",
+      "headline": "Merry Christmas from all of us at Vineforce",
+      "category": "festival",
+      "subcategory": "christmas",
+      "cta": "Wishing you a joyful holiday season",
+      "hashtags": [
+        "#MerryChristmas",
+        "#Vineforce",
+        "#HappyHolidays",
+        "#Salesforce"
+      ],
+      "media": [],
+      "createdDate": "2026-12-21",
+      "publishMode": "direct",
+      "scheduledAt": "",
+      "targetAccounts": [
+        "DEFAULT"
+      ],
+      "targetPlatforms": [
+        "linkedin",
+        "x",
+        "facebook"
+      ],
+      "status": "partial",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "x": {
+            "status": "posted",
+            "postId": "6b28ed8c82eed0c95ffffa72",
+            "mode": "direct",
+            "postedAt": "2026-12-21T09:12:45.330Z",
+            "attempts": 1
+          },
+          "facebook": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          }
+        }
+      }
+    }
+  }
 }
