@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T05:54:59.576Z",
+  "updatedAt": "2026-12-21T05:55:29.349Z",
   "posts": {
     "vineforce-teams/employee-time-management-software-guide": {
       "slug": "employee-time-management-software-guide",
@@ -25,9 +25,17 @@
           "threads": "posted",
           "bluesky": "posted",
           "mastodon": "posted"
+        },
+        "MANTU": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
         }
       },
-      "updatedAt": "2026-12-21T05:54:45.982Z"
+      "updatedAt": "2026-12-21T05:55:25.535Z"
     },
     "vineforce-teams/task-tracking-tools-guide": {
       "slug": "task-tracking-tools-guide",
@@ -53,9 +61,17 @@
           "threads": "posted",
           "bluesky": "posted",
           "mastodon": "posted"
+        },
+        "MANTU": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
         }
       },
-      "updatedAt": "2026-12-21T05:54:59.576Z"
+      "updatedAt": "2026-12-21T05:55:29.349Z"
     }
   }
 }
