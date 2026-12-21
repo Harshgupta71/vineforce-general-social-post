@@ -1,0 +1,140 @@
+name: Publish Approved Social Posts via Buffer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'posts/**'
+  workflow_dispatch:
+    inputs:
+      post_path:
+        description: 'Optional post path (e.g. posts/job/2026/2026-12/2026-12-21-role.md)'
+        required: false
+        type: string
+      verify_only:
+        description: 'Verify configured Buffer accounts & channels without publishing'
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Preview captions without calling Buffer'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-social-post
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_new: ${{ steps.detect.outputs.has_new }}
+      accounts: ${{ steps.accounts.outputs.accounts }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Detect pending social posts
+        id: detect
+        if: github.event_name == 'push' && inputs.verify_only != true
+        run: node scripts/publish-social-posts.mjs --base "${{ github.event.before }}" --head "${{ github.sha }}" --check-only
+
+      - name: Resolve Buffer accounts
+        id: accounts
+        env:
+          RAW_ACCOUNTS: ${{ vars.BUFFER_ACCOUNTS }}
+        run: |
+          ACCOUNTS_JSON=$(node -e "
+            const raw = (process.env.RAW_ACCOUNTS || 'DEFAULT')
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean);
+            for (const name of raw) {
+              if (!/^[A-Za-z0-9_]+$/.test(name)) {
+                throw new Error('Invalid BUFFER_ACCOUNTS entry: use letters, digits, and underscores only.');
+              }
+            }
+            const unique = [...new Set(raw.length ? raw : ['DEFAULT'])];
+            console.log(JSON.stringify(unique));
+          ")
+          echo "accounts=$ACCOUNTS_JSON" >> "$GITHUB_OUTPUT"
+          echo "Resolved Buffer accounts: $ACCOUNTS_JSON"
+
+  publish:
+    needs: prepare
+    if: github.actor != 'github-actions[bot]' && (github.event_name != 'push' || needs.prepare.outputs.has_new == 'true' || inputs.verify_only == true || inputs.dry_run == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        account: ${{ fromJSON(needs.prepare.outputs.accounts) }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Publish via Buffer (${{ matrix.account }})
+        env:
+          BUFFER_ACCOUNT_NAME: ${{ matrix.account }}
+          BUFFER_ACCESS_TOKEN: ${{ secrets[matrix.account == 'DEFAULT' && 'BUFFER_ACCESS_TOKEN' || format('BUFFER_ACCESS_TOKEN_{0}', matrix.account)] }}
+          BUFFER_PROFILE_IDS: ${{ secrets[matrix.account == 'DEFAULT' && 'BUFFER_PROFILE_IDS' || format('BUFFER_PROFILE_IDS_{0}', matrix.account)] }}
+          INPUT_POST_PATH: ${{ inputs.post_path }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          if [ "${{ inputs.verify_only }}" = "true" ]; then
+            node scripts/publish-social-posts.mjs --verify-buffer
+          elif [ -n "$INPUT_POST_PATH" ]; then
+            node scripts/publish-social-posts.mjs --post "$INPUT_POST_PATH" $DRY_FLAG
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            node scripts/publish-social-posts.mjs --base "${{ github.event.before }}" --head "${{ github.sha }}" $DRY_FLAG
+          else
+            node scripts/publish-social-posts.mjs $DRY_FLAG
+          fi
+
+      - name: Commit index & post status updates
+        if: always() && inputs.verify_only != true && inputs.dry_run != true
+        run: |
+          if [ -n "$(git status --porcelain index/ posts/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add index/ posts/
+            git commit -m "chore(social): update publishing status and index [skip ci]"
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                echo "Status & index pushed (attempt $attempt)."
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying in 15 s."
+              sleep 15
+            done
+            echo "::error::Could not push status & index updates."
+            exit 1
+          fi

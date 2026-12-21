@@ -1,0 +1,25 @@
+name: Validate Social Post PR
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'posts/**'
+      - 'scripts/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate social post files
+        run: node scripts/validate-posts.mjs

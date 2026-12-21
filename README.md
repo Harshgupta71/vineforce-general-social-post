@@ -1,56 +1,111 @@
-# vineforce-general-social-post
+# Vineforce General Social Media Hub (`vineforce-general-social-post`)
 
-Central archive and publishing repository for all Vineforce social media posts across **LinkedIn, X, Facebook, Threads, Bluesky, and Mastodon**.
+Centralized GitHub-based content management, category archive, PR approval, and automated Buffer publishing system for **general social media posts** across **LinkedIn, X, Facebook, Threads, Bluesky, and Mastodon**.
 
 ---
 
-## Directory Structure
+## Task 1 – Repository Structure & Setup
+
+- **Runtime:** Node.js `>=22` (zero external npm dependencies; uses native `fetch` and `fs`).
+- **Common Commands:**
+
+| Command | Purpose |
+| :--- | :--- |
+| `node scripts/validate-posts.mjs` | Validate post paths, categories, frontmatter, media files, and platform character limits |
+| `node scripts/publish-social-posts.mjs --dry-run` | Preview pending posts and captions without calling Buffer |
+| `node scripts/publish-social-posts.mjs --verify-buffer` | Verify configured Buffer accounts and connected channels |
+| `node scripts/publish-social-posts.mjs --post <path>` | Manually publish or retry a specific `post.md` file |
+
+- **Directory Layout:**
 
 ```text
+vineforce-general-social-post/
+├── .github/workflows/
+│   ├── validate-pr.yml             # PR validation gate
+│   └── publish-social-post.yml     # Automated Buffer publishing on merge to main
+├── docs/social-workflow.md         # Claude & stacked-PR workflow rules
 ├── index/
-│   ├── social-index.json     # Machine-readable master index
-│   └── SOCIAL-INDEX.md       # Auto-generated master table of all posts
-├── templates/
-│   └── post-template.md      # Template for Claude / manual general social posts
-└── posts/
-    ├── vineforce/            # Vineforce company & blog.vineforce.net posts
-    ├── vineforce-teams/      # Vineforce Teams product & blog posts
-    ├── job/                  # Hiring, open roles, and career posts
-    └── festival/             # Holiday, festival, and cultural greetings
+│   ├── social-index.json           # Machine-readable master index & dedup log
+│   └── SOCIAL-INDEX.md             # Human-readable master status table
+├── posts/
+│   ├── vineforce/                  # Company updates
+│   ├── vineforce-teams/            # Vineforce Teams product features
+│   ├── job/                        # Job openings & hiring posts
+│   ├── educational/                # Educational & informational posts
+│   ├── festival/                   # Festival & seasonal posts
+│   └── promotional/                # Promotional & marketing campaigns
+├── scripts/
+│   ├── lib/buffer.mjs              # Multi-account Buffer GraphQL client
+│   ├── lib/common.mjs              # Frontmatter parser, media URL resolver & retry helpers
+│   ├── publish-social-posts.mjs    # Buffer publishing & index/status updater
+│   └── validate-posts.mjs          # PR validation script
+├── templates/post-template.md      # Standard post bundle template
+└── CLAUDE.md                       # Claude instructions
 ```
 
 ---
 
-## What Changed (Current Setup)
+## Task 2 – Category-Wise Storage & Post Bundle Format
 
-1. **Blog Repos → Archive Sync (Active):**
-   - `Vineforce/vineforce-website-new` (`.github/workflows/social-share-blog.yml`) posts new Teams blogs via Buffer and automatically saves the captions + statuses into `posts/vineforce-teams/YYYY/YYYY-MM/`.
-   - `Vineforce/blogs-website` (`.github/workflows/social-share-blog.yml`) posts new Vineforce blogs via Buffer and automatically saves the captions + statuses into `posts/vineforce/YYYY/YYYY-MM/`.
-   - Both update `index/social-index.json` and `index/SOCIAL-INDEX.md` using the `SOCIAL_POSTS_REPO_TOKEN` secret.
+Every post stores **both its complete content and original creative image** together inside its category folder:
 
-2. **General Social Posts (`job`, `festival`, `vineforce`, `vineforce-teams`):**
-   - Stored in `posts/<category>/YYYY/YYYY-MM/YYYY-MM-DD-<slug>.md` using `templates/post-template.md`.
+```text
+posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
+├── post.md          # Complete metadata, headline, description, CTA, hashtags & captions
+└── creative.png     # Original post image / creative (or .jpg / .webp)
+```
+
+*(Single-file `posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>.md` is also supported when no local image is needed.)*
+
+| Category | Scope |
+| :--- | :--- |
+| `vineforce` | Company updates, milestones, culture, announcements |
+| `vineforce-teams` | Vineforce Teams product features, workflows, tips |
+| `job` | Job openings, hiring campaigns, career posts |
+| `educational` | How-to guides, industry insights, educational posts |
+| `festival` | Holiday, cultural, and seasonal greetings |
+| `promotional` | Campaigns, product launches, demo/offer CTAs |
+
+**Hybrid Classification (AI Context + Validation Guardrails):**
+1. Claude classifies each post using **post content + hashtags + creative image** into one primary `category` (and optional `subcategory`).
+2. `scripts/validate-posts.mjs` verifies that the frontmatter `category` matches the folder path and that referenced local `media` files exist.
 
 ---
 
-## Claude Workflow: Creating Posts with 3 Stacked PRs
+## Task 3 – Claude Content Generation & Sequential PR Workflow
 
-When Claude creates general social posts (3 posts per batch), it follows the same **sequential stacked branching** pattern used in the blog repos:
-
-1. **Never push directly to `main`.**
-2. **Create 3 stacked branches (`N = 3` posts per batch):**
-   - **Branch 1** (`social/<YYYY-MM-DD>-1-<slug>`): branched from `origin/main` → contains **Post 1** → open **PR #1** targeting `main`.
-   - **Branch 2** (`social/<YYYY-MM-DD>-2-<slug>`): branched from **Branch 1** → contains **Post 2** → open **PR #2** targeting `main` (*"Depends on PR #1; merge after it"*).
-   - **Branch 3** (`social/<YYYY-MM-DD>-3-<slug>`): branched from **Branch 2** → contains **Post 3** → open **PR #3** targeting `main` (*"Depends on PR #2; merge after it"*).
-3. **Review & Merge in Order:**
-   - Merge **PR #1 → PR #2 → PR #3** one by one using **Create a merge commit** (not squash), so each subsequent PR automatically shrinks to only its own post without merge conflicts.
+- **Anti-Repetition Check:** Before drafting, Claude inspects `index/social-index.json` and open PRs (`gh pr list --state open`).
+- **Sequential Stacked Branching (`N` Posts per Batch):**
+  1. **Branch 1** (`social/<YYYY-MM-DD>-1-<slug>`) is cut from `origin/main` → adds Post 1 bundle → opens **PR #1** targeting `main`.
+  2. **Branch 2** (`social/<YYYY-MM-DD>-2-<slug>`) is cut from **Branch 1** → adds Post 2 bundle → opens **PR #2** (*"Depends on PR #1; merge after it"*).
+  3. **Branch 3..N** continue sequentially from the previous branch.
+- **Approval & Merge:** Merge **PR #1 → PR #2 → ... → PR #N** one by one using **Create a merge commit** (not squash). Only merged posts on `main` enter the Buffer publishing workflow.
 
 ---
 
-## Publishing Flow (PR Merge → Buffer Scheduling)
+## Task 4 – GitHub-to-Buffer Publishing & Multi-Account Routing
 
-- **For Blog Posts (already live):**
-  - Merge blog PR in `blogs-website` or `vineforce-website-new` → GitHub Actions posts via Buffer → archives captions here automatically.
-- **For General Social Posts (`job`, `festival`, etc.):**
-  - Claude opens 3 stacked PRs in this repo → you review & merge each PR to `main` → GitHub Actions sends the post captions to Buffer for scheduling and updates `index/social-index.json` + `index/SOCIAL-INDEX.md`.
-  - *(Setup needed to enable Buffer on merge in this repo: add `BUFFER_ACCESS_TOKEN` in this repo's Actions Secrets and add a `.github/workflows/publish-social-post.yml` workflow.)*
+- **Workflows:**
+  - `.github/workflows/validate-pr.yml` runs `node scripts/validate-posts.mjs` on every PR targeting `main`.
+  - `.github/workflows/publish-social-post.yml` runs on `push` to `main` (`posts/**`) and `workflow_dispatch` (`post_path`, `verify_only`, `dry_run`).
+- **Publishing Modes:**
+  - **`publish_mode: direct` (Default):** Publishes immediately via Buffer (`mode: shareNow`) to avoid Buffer queue/slot limits.
+  - **`publish_mode: scheduled` (Optional):** Uses `mode: customScheduled` with `dueAt: <scheduled_at>` (ISO-8601 UTC timestamp).
+- **Media Resolution:** Relative paths like `./creative.png` in `media` are automatically converted to `https://raw.githubusercontent.com/<owner>/<repo>/main/...` for Buffer's `assets.images` API.
+- **Configured Variables & Secrets (`Settings → Secrets and variables → Actions`):**
+
+| Type | Name | Purpose |
+| :--- | :--- | :--- |
+| **Variable** | `BUFFER_ACCOUNTS` | Comma-separated account keys (e.g. `DEFAULT,RAMESH,MANTU`). Defaults to `DEFAULT`. |
+| **Secret** | `BUFFER_ACCESS_TOKEN` | Buffer API token for `DEFAULT`. |
+| **Secret** | `BUFFER_ACCESS_TOKEN_<NAME>` | Buffer API token for each named account in `BUFFER_ACCOUNTS`. |
+| **Secret** | `BUFFER_PROFILE_IDS` / `BUFFER_PROFILE_IDS_<NAME>` | *(Optional)* Comma-separated channel ID filters per account. |
+
+---
+
+## Task 5 – Status Tracking, Error Handling & Duplicate Prevention
+
+- **GitHub Backup First:** Every post and creative is committed under `posts/` before Buffer is called.
+- **Per-Platform Persistence:** After each platform publishes, `scripts/publish-social-posts.mjs` updates `index/social-index.json`, `index/SOCIAL-INDEX.md`, and the post's frontmatter `status` (`published`, `partial`, or `failed`).
+- **Duplicate Prevention:** Before calling Buffer for any `(post, account, platform)`, the script checks `index/social-index.json` and skips any combination already marked `posted`.
+- **Retries & Security:** Transient HTTP 429/5xx errors are retried with exponential backoff (`scripts/lib/common.mjs`), 4xx errors fail fast, and Bearer tokens are redacted from all logs.

@@ -1,36 +1,41 @@
 ---
 title: "Post Title"
-category: job # vineforce | vineforce-teams | job | festival
-source: manual # blog-automation | manual | claude-schedule
-source_repo: Harshgupta71/vineforce-general-social-post
-blog_url: ""
-published_date: YYYY-MM-DD
-updated_at: YYYY-MM-DDTHH:MM:SSZ
-accounts:
-  DEFAULT:
-    linkedin: pending
-    x: pending
-    facebook: pending
-    threads: pending
-    bluesky: pending
-    mastodon: pending
-tags: []
+headline: "Short Attention-Grabbing Headline"
+description: "Brief 1-2 sentence summary of the post."
+category: vineforce # vineforce | vineforce-teams | job | educational | festival | promotional
+subcategory: "" # Optional (e.g. hiring, product-launch, diwali, feature-tip)
+cta: "" # Optional Call-To-Action text (e.g. "Apply today" or "Book a demo")
+link_url: "" # Optional destination URL
+hashtags: [] # e.g. ["#Vineforce", "#VineforceTeams"]
+media:
+  - ./creative.png # Local image in the same post folder, or a public HTTPS URL
+target_accounts:
+  - DEFAULT
+target_platforms:
+  - linkedin
+  - x
+  - facebook
+publish_mode: direct # direct | scheduled
+scheduled_at: "" # ISO-8601 UTC timestamp (e.g. 2026-12-25T09:00:00Z), required when publish_mode is scheduled
+status: draft # draft | approved | published | partial | failed
+created_date: YYYY-MM-DD
+source: claude # claude | manual
 ---
 
 ## LinkedIn
-<!-- Paste LinkedIn caption here -->
+<!-- Write the LinkedIn caption here -->
 
-## X (Twitter)
-<!-- Paste X caption here -->
+## X
+<!-- Write the X (Twitter) caption here (max 280 chars) -->
 
 ## Facebook
-<!-- Paste Facebook caption here -->
+<!-- Write the Facebook caption here -->
 
 ## Threads
-<!-- Paste Threads caption here -->
+<!-- Optional: Write the Threads caption here (max 500 chars) -->
 
 ## Bluesky
-<!-- Paste Bluesky caption here -->
+<!-- Optional: Write the Bluesky caption here (max 300 chars) -->
 
 ## Mastodon
-<!-- Paste Mastodon caption here -->
+<!-- Optional: Write the Mastodon caption here (max 500 chars) -->
