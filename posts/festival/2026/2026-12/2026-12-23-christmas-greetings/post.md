@@ -13,6 +13,7 @@ target_platforms:
   - linkedin
   - x
   - facebook
+  - bluesky
 publish_mode: direct
 scheduled_at: ""
 status: partial
@@ -38,3 +39,6 @@ Merry Christmas from the Vineforce family! 🎄✨
 Thank you to our clients, partners and team for an amazing year. We hope your holidays are full of warmth, rest and good company.
 
 #MerryChristmas #Vineforce #HappyHolidays
+
+## Bluesky
+Merry Christmas from all of us at Vineforce! Thank you to our clients, partners, and team for a great year. Wishing you a joyful holiday season and a bright new year ahead. #MerryChristmas #Vineforce #HappyHolidays

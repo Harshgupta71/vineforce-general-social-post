@@ -15,6 +15,9 @@ target_platforms:
   - linkedin
   - x
   - facebook
+  - threads
+  - bluesky
+  - mastodon
 publish_mode: direct # direct | scheduled
 scheduled_at: "" # ISO-8601 UTC timestamp (e.g. 2026-12-25T09:00:00Z), required when publish_mode is scheduled
 status: draft # draft | approved | published | partial | failed
