@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:11:32.294Z",
+  "updatedAt": "2026-12-21T11:15:37.905Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -175,7 +175,7 @@
         "bluesky",
         "mastodon"
       ],
-      "status": "failed",
+      "status": "partial",
       "accounts": {
         "DEFAULT": {
           "linkedin": {
@@ -184,10 +184,11 @@
             "error": "Profile not connected in Buffer"
           },
           "x": {
-            "status": "failed",
-            "attempts": 1,
-            "lastAttemptAt": "2026-12-21T11:11:26.045Z",
-            "error": "Buffer publish (6b28c94101be4a856c96ef09) error: Variable \"$input\" got invalid value { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] } at \"input.assets\"; Expected value of type \"AssetInput\" not to include unknown field \"images\". Did you mean \"image\"? Found: { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] }."
+            "status": "posted",
+            "postId": "6b290a5702c884cfeafa1cc4",
+            "mode": "direct",
+            "postedAt": "2026-12-21T11:15:36.545Z",
+            "attempts": 2
           },
           "facebook": {
             "status": "pending",
@@ -200,10 +201,11 @@
             "error": "Profile not connected in Buffer"
           },
           "bluesky": {
-            "status": "failed",
-            "attempts": 1,
-            "lastAttemptAt": "2026-12-21T11:11:32.293Z",
-            "error": "Buffer publish (6b28ca0001be4a856c96f45d) error: Variable \"$input\" got invalid value { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] } at \"input.assets\"; Expected value of type \"AssetInput\" not to include unknown field \"images\". Did you mean \"image\"? Found: { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] }."
+            "status": "posted",
+            "postId": "6b290a585697d6cc9210865d",
+            "mode": "direct",
+            "postedAt": "2026-12-21T11:15:37.903Z",
+            "attempts": 2
           },
           "mastodon": {
             "status": "pending",

@@ -20,7 +20,7 @@ target_platforms:
   - mastodon
 publish_mode: direct
 scheduled_at: ""
-status: failed
+status: partial
 created_date: 2026-12-21
 source: claude
 ---
