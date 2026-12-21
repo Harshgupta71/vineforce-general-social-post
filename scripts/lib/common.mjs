@@ -8,6 +8,7 @@ export const ROOT_DIR = path.resolve(__dirname, '../..');
 export const VALID_CATEGORIES = new Set([
   'vineforce',
   'vineforce-teams',
+  'kingsmen',
   'job',
   'educational',
   'festival',

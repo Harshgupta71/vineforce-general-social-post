@@ -30,6 +30,7 @@ vineforce-general-social-post/
 ├── posts/
 │   ├── vineforce/                  # Company updates
 │   ├── vineforce-teams/            # Vineforce Teams product features
+│   ├── kingsmen/                   # Kingsmen project posts
 │   ├── job/                        # Job openings & hiring posts
 │   ├── educational/                # Educational & informational posts
 │   ├── festival/                   # Festival & seasonal posts
@@ -61,6 +62,7 @@ posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
 | :--- | :--- |
 | `vineforce` | Company updates, milestones, culture, announcements |
 | `vineforce-teams` | Vineforce Teams product features, workflows, tips |
+| `kingsmen` | Kingsmen project social posts & updates |
 | `job` | Job openings, hiring campaigns, career posts |
 | `educational` | How-to guides, industry insights, educational posts |
 | `festival` | Holiday, cultural, and seasonal greetings |
@@ -83,23 +85,42 @@ posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
 
 ---
 
-## Task 4 – GitHub-to-Buffer Publishing & Multi-Account Routing
+## Task 4 – Single-Variable Project Selection & Buffer Publishing
+
+You can switch between projects by changing **only ONE GitHub Variable (`ACTIVE_PROJECT`)** (or by passing `project` in `workflow_dispatch`):
+
+| `ACTIVE_PROJECT` Value | Buffer Tokens Used Automatically | Posts Published |
+| :--- | :--- | :--- |
+| `VINEFORCE` | `BUFFER_ACCESS_TOKEN_VINEFORCE_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_2` | `posts/vineforce/...` only |
+| `KINGSMEN` | `BUFFER_ACCESS_TOKEN_KINGSMEN`, `BUFFER_ACCESS_TOKEN_KINGSMEN_2` | `posts/kingsmen/...` only |
+| `VINEFORCE_TEAMS` | `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_2` | `posts/vineforce-teams/...` only |
+| `DEFAULT` *(fallback)* | `BUFFER_ACCESS_TOKEN` (or `vars.BUFFER_ACCOUNTS`) | All pending posts |
+
+**How to switch projects (1 variable change):**
+1. Open **Settings → Secrets and variables → Actions → Variables** on `Vineforce/vineforce-general-social-post`.
+2. Edit **`ACTIVE_PROJECT`** and set it to `VINEFORCE`, `KINGSMEN`, or `VINEFORCE_TEAMS`.
+3. Every post with `target_accounts: [PROJECT]` automatically routes **only** to that project's Buffer tokens—other projects' posts are skipped so cross-project leaks never happen.
+
+**Adding future projects without editing the workflow:**
+- Set Actions Variable **`PROJECT_ACCOUNTS_MAP`** to JSON, e.g. `{"NEW_BRAND":["NEW_BRAND_1","NEW_BRAND_2"]}`, add the matching `BUFFER_ACCESS_TOKEN_<NAME>` secrets, and set `ACTIVE_PROJECT` to `NEW_BRAND`.
 
 - **Workflows:**
   - `.github/workflows/validate-pr.yml` runs `node scripts/validate-posts.mjs` on every PR targeting `main`.
-  - `.github/workflows/publish-social-post.yml` runs on `push` to `main` (`posts/**`) and `workflow_dispatch` (`post_path`, `verify_only`, `dry_run`).
+  - `.github/workflows/publish-social-post.yml` runs on `push` to `main` (`posts/**`) and `workflow_dispatch` (`project`, `post_path`, `verify_only`, `dry_run`).
 - **Publishing Modes:**
   - **`publish_mode: direct` (Default):** Publishes immediately via Buffer (`mode: shareNow`) to avoid Buffer queue/slot limits.
   - **`publish_mode: scheduled` (Optional):** Uses `mode: customScheduled` with `dueAt: <scheduled_at>` (ISO-8601 UTC timestamp).
-- **Media Resolution:** Relative paths like `./creative.png` in `media` are automatically converted to `https://raw.githubusercontent.com/<owner>/<repo>/main/...` for Buffer's `assets.images` API.
+- **Media Resolution:** Relative paths like `./creative.png` in `media` are automatically converted to `https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/...` for Buffer's `assets.images` API.
 - **Configured Variables & Secrets (`Settings → Secrets and variables → Actions`):**
 
 | Type | Name | Purpose |
 | :--- | :--- | :--- |
-| **Variable** | `BUFFER_ACCOUNTS` | Comma-separated account keys (e.g. `DEFAULT,RAMESH,MANTU`). Defaults to `DEFAULT`. |
-| **Secret** | `BUFFER_ACCESS_TOKEN` | Buffer API token for `DEFAULT`. |
-| **Secret** | `BUFFER_ACCESS_TOKEN_<NAME>` | Buffer API token for each named account in `BUFFER_ACCOUNTS`. |
-| **Secret** | `BUFFER_PROFILE_IDS` / `BUFFER_PROFILE_IDS_<NAME>` | *(Optional)* Comma-separated channel ID filters per account. |
+| **Variable** | `ACTIVE_PROJECT` | Single switch variable: `VINEFORCE`, `KINGSMEN`, `VINEFORCE_TEAMS`, or `DEFAULT` |
+| **Variable** | `PROJECT_ACCOUNTS_MAP` | *(Optional)* JSON map to add future projects without editing workflow YAML |
+| **Secret** | `BUFFER_ACCESS_TOKEN_VINEFORCE_1` / `_2` | Buffer API tokens for `VINEFORCE` |
+| **Secret** | `BUFFER_ACCESS_TOKEN_KINGSMEN` / `_2` | Buffer API tokens for `KINGSMEN` |
+| **Secret** | `BUFFER_ACCESS_TOKEN` | Buffer API token for `DEFAULT` |
+| **Secret** | `BUFFER_PROFILE_IDS_<NAME>` | *(Optional)* Comma-separated channel ID filters per account |
 
 ---
 

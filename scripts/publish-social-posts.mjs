@@ -38,6 +38,7 @@ function parseArgs(argv) {
     baseRef: getArgValue(argv, '--base'),
     headRef: getArgValue(argv, '--head') || 'HEAD',
     accountName: (getArgValue(argv, '--account') || process.env.BUFFER_ACCOUNT_NAME || 'DEFAULT').trim(),
+    activeProject: (getArgValue(argv, '--project') || process.env.ACTIVE_PROJECT || '').trim().toUpperCase(),
   };
 }
 
@@ -59,7 +60,10 @@ function readIndex() {
 
 function computeOverallStatus(record) {
   const targets = record.targetPlatforms || [];
-  const accounts = record.targetAccounts || ['DEFAULT'];
+  const configuredAccounts = record.targetAccounts || ['DEFAULT'];
+  const accounts = configuredAccounts.includes('PROJECT')
+    ? Object.keys(record.accounts || {})
+    : configuredAccounts;
   let postedCount = 0;
   let failedCount = 0;
   let total = 0;
@@ -145,6 +149,7 @@ function loadPost(filePath) {
     headline: fm.headline || '',
     description: fm.description || '',
     category: fm.category || 'vineforce',
+    project: (fm.project || fm.category || 'vineforce').toUpperCase().replace(/-/g, '_'),
     subcategory: fm.subcategory || '',
     cta: fm.cta || '',
     hashtags: Array.isArray(fm.hashtags) ? fm.hashtags : [],
@@ -162,8 +167,18 @@ function loadPost(filePath) {
   };
 }
 
-function needsPublishForAccount(post, record, accountName) {
-  if (!post.targetAccounts.includes(accountName)) return false;
+function matchesActiveProject(post, activeProject) {
+  if (!activeProject || activeProject === 'ALL' || activeProject === 'DEFAULT') {
+    return true;
+  }
+  return post.project === activeProject;
+}
+
+function needsPublishForAccount(post, record, accountName, activeProject) {
+  if (!matchesActiveProject(post, activeProject)) return false;
+  const targetsAccount =
+    post.targetAccounts.includes(accountName) || post.targetAccounts.includes('PROJECT');
+  if (!targetsAccount) return false;
   if (post.targetPlatforms.length === 0) return false;
   const acctPlatforms = record?.accounts?.[accountName] || {};
   return post.targetPlatforms.some((plat) => acctPlatforms[plat]?.status !== 'posted');
@@ -252,15 +267,19 @@ async function main() {
 
   if (opts.checkOnly) {
     const pending = posts.filter((p) => {
+      if (!matchesActiveProject(p, opts.activeProject)) return false;
       const rec = index.posts[p.file];
-      return p.targetAccounts.some((acct) => needsPublishForAccount(p, rec, acct));
+      const acctList = p.targetAccounts.includes('PROJECT') ? [opts.accountName] : p.targetAccounts;
+      return acctList.some((acct) => needsPublishForAccount(p, rec, acct, opts.activeProject));
     });
     writeGithubOutputs({ has_new: String(pending.length > 0), count: String(pending.length) });
     console.log(`Check-only result: has_new=${pending.length > 0} (${pending.length} post(s))`);
     return;
   }
 
-  const targets = posts.filter((p) => needsPublishForAccount(p, index.posts[p.file], opts.accountName));
+  const targets = posts.filter((p) =>
+    needsPublishForAccount(p, index.posts[p.file], opts.accountName, opts.activeProject),
+  );
   if (targets.length === 0) {
     console.log(`No pending social posts for account "${opts.accountName}".`);
     return;
