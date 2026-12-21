@@ -185,7 +185,7 @@ export async function publishToBufferProfile(
   const mediaUrls = (post.media || []).filter((u) => typeof u === 'string' && /^https?:\/\//i.test(u));
   if (mediaUrls.length > 0) {
     input.assets = {
-      images: mediaUrls.map((url) => ({ url })),
+      image: { url: mediaUrls[0] },
     };
   }
 
