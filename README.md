@@ -20,6 +20,10 @@ Centralized GitHub-based content management, category archive, PR approval, and 
 
 ```text
 vineforce-general-social-post/
+├── .claude/skills/
+│   ├── vineforce-teams-social-media/SKILL.md   # Vineforce Teams Social Media Skills
+│   ├── vineforce-social-media/SKILL.md         # Vineforce Social Media Skills
+│   └── kingsmen-social-media/SKILL.md          # Kingsmen Social Media Skills
 ├── .github/workflows/
 │   ├── validate-pr.yml             # PR validation gate
 │   └── publish-social-post.yml     # Automated Buffer publishing on merge to main
