@@ -12,7 +12,9 @@ Always load and follow the matching skill for the brand you are creating posts f
 - Always read and follow `.claude/rules/creative-design.md`, `docs/social-workflow.md`, and `templates/post-template.md`.
 - Check `index/social-index.json` before generating new posts to avoid repeating recent topics.
 - Save each post's complete content and creative image together under:
-  `posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md` (and `creative.png` when applicable).
+  `posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md` and `creative.png`.
+- If a genuine screenshot/photo is not already supplied, generate `creative.png` using:
+  `npm install --no-audit --no-fund && node scripts/create-creative.mjs --post posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md`
 - Always include all supported `target_platforms` (`linkedin`, `x`, `facebook`, `threads`, `bluesky`, `mastodon`) with a tailored caption for each (never omit `bluesky` or `x`).
 - Use `target_accounts: [PROJECT]` and `publish_mode: direct` unless a specific future date/time is requested (`publish_mode: scheduled` + `scheduled_at`).
 - Use sequential stacked branches (`origin/main` → `social/<YYYY-MM-DD>-1-<slug>` → `social/<YYYY-MM-DD>-2-<slug>` → ...) and open 1 ready-for-review PR per post.

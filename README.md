@@ -12,6 +12,7 @@ Centralized GitHub-based content management, category archive, PR approval, and 
 | Command | Purpose |
 | :--- | :--- |
 | `node scripts/validate-posts.mjs` | Validate post paths, categories, frontmatter, media files, and platform character limits |
+| `node scripts/create-creative.mjs --post <path>` | Generate a branded `creative.png` embedding the official unmodified logo (`npm install` required once) |
 | `node scripts/publish-social-posts.mjs --dry-run` | Preview pending posts and captions without calling Buffer |
 | `node scripts/publish-social-posts.mjs --verify-buffer` | Verify configured Buffer accounts and connected channels |
 | `node scripts/publish-social-posts.mjs --post <path>` | Manually publish or retry a specific `post.md` file |
