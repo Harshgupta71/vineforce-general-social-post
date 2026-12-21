@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:17:45.236Z",
+  "updatedAt": "2026-12-21T11:11:32.294Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -136,6 +136,74 @@
             "mode": "direct",
             "postedAt": "2026-12-21T10:17:45.235Z",
             "attempts": 1
+          },
+          "mastodon": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          }
+        }
+      }
+    },
+    "posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/post.md": {
+      "file": "posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/post.md",
+      "title": "Task Visibility for Hybrid Teams with Vineforce Teams",
+      "headline": "Who's working on what? See it without asking.",
+      "category": "vineforce-teams",
+      "subcategory": "feature-tip",
+      "cta": "Book a demo",
+      "hashtags": [
+        "#VineforceTeams",
+        "#HybridWorkTools",
+        "#TaskManagement",
+        "#WorkforceManagement"
+      ],
+      "media": [
+        "https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png"
+      ],
+      "createdDate": "2026-12-21",
+      "publishMode": "direct",
+      "scheduledAt": "",
+      "targetAccounts": [
+        "PROJECT"
+      ],
+      "targetPlatforms": [
+        "linkedin",
+        "x",
+        "facebook",
+        "threads",
+        "bluesky",
+        "mastodon"
+      ],
+      "status": "failed",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "x": {
+            "status": "failed",
+            "attempts": 1,
+            "lastAttemptAt": "2026-12-21T11:11:26.045Z",
+            "error": "Buffer publish (6b28c94101be4a856c96ef09) error: Variable \"$input\" got invalid value { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] } at \"input.assets\"; Expected value of type \"AssetInput\" not to include unknown field \"images\". Did you mean \"image\"? Found: { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] }."
+          },
+          "facebook": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "threads": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "bluesky": {
+            "status": "failed",
+            "attempts": 1,
+            "lastAttemptAt": "2026-12-21T11:11:32.293Z",
+            "error": "Buffer publish (6b28ca0001be4a856c96f45d) error: Variable \"$input\" got invalid value { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] } at \"input.assets\"; Expected value of type \"AssetInput\" not to include unknown field \"images\". Did you mean \"image\"? Found: { images: [{ url: \"https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/posts/vineforce-teams/2026/2026-12/2026-12-22-task-visibility/creative.png\" }] }."
           },
           "mastodon": {
             "status": "pending",
