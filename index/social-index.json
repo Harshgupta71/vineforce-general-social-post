@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:15:37.905Z",
+  "updatedAt": "2026-12-23T04:51:25.589Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -214,6 +214,34 @@
           }
         }
       }
+    },
+    "vineforce/opentelemetry-aspnet-core-azure-monitor": {
+      "slug": "opentelemetry-aspnet-core-azure-monitor",
+      "title": "OpenTelemetry for ASP.NET Core: Tenant-Aware Tracing with Azure Monitor",
+      "category": "vineforce",
+      "sourceRepo": "Vineforce/blogs-website",
+      "url": "https://blog.vineforce.net/opentelemetry-aspnet-core-azure-monitor",
+      "publishedDate": "2026-12-18",
+      "file": "posts/vineforce/2026/2026-12/2026-12-18-opentelemetry-aspnet-core-azure-monitor.md",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
+        },
+        "JOYTI": {
+          "linkedin": "pending",
+          "x": "pending",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
+        }
+      },
+      "updatedAt": "2026-12-23T04:51:25.589Z"
     }
   }
 }
