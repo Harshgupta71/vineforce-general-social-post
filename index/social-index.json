@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:15:37.905Z",
+  "updatedAt": "2026-12-23T04:40:27.191Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -214,6 +214,34 @@
           }
         }
       }
+    },
+    "vineforce/saas-billing-metering-architecture": {
+      "slug": "saas-billing-metering-architecture",
+      "title": "SaaS Billing Architecture: Metering, Rating, and Invoicing Done Right",
+      "category": "vineforce",
+      "sourceRepo": "Vineforce/blogs-website",
+      "url": "https://blog.vineforce.net/saas-billing-metering-architecture",
+      "publishedDate": "2026-12-17",
+      "file": "posts/vineforce/2026/2026-12/2026-12-17-saas-billing-metering-architecture.md",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
+        },
+        "JOYTI": {
+          "linkedin": "pending",
+          "x": "pending",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
+        }
+      },
+      "updatedAt": "2026-12-23T04:40:27.191Z"
     }
   }
 }
