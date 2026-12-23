@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:15:37.905Z",
+  "updatedAt": "2026-12-23T05:16:46.573Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -214,6 +214,42 @@
           }
         }
       }
+    },
+    "vineforce-teams/attendance-tracking-software-guide": {
+      "slug": "attendance-tracking-software-guide",
+      "title": "Attendance Tracking Software: How to Track Attendance Without Extra Admin",
+      "category": "vineforce-teams",
+      "sourceRepo": "Vineforce/vineforce-website-new",
+      "url": "https://www.vineforce.net/teams/blogs/attendance-tracking-software-guide",
+      "publishedDate": "2026-12-16",
+      "file": "posts/vineforce-teams/2026/2026-12/2026-12-16-attendance-tracking-software-guide.md",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "posted",
+          "threads": "pending",
+          "bluesky": "pending",
+          "mastodon": "pending"
+        },
+        "RAMESH": {
+          "linkedin": "pending",
+          "x": "pending",
+          "facebook": "pending",
+          "threads": "posted",
+          "bluesky": "posted",
+          "mastodon": "posted"
+        },
+        "MANTU": {
+          "linkedin": "failed",
+          "x": "posted",
+          "facebook": "pending",
+          "threads": "pending",
+          "bluesky": "posted",
+          "mastodon": "pending"
+        }
+      },
+      "updatedAt": "2026-12-23T05:16:46.573Z"
     }
   }
 }
