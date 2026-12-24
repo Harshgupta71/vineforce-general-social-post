@@ -3,12 +3,15 @@ title: "Task Visibility for Hybrid Teams with Vineforce Teams"
 headline: "Who's working on what? See it without asking."
 description: "How Vineforce Teams gives hybrid and remote managers a clear view of task progress without constant status check-ins."
 category: vineforce-teams
+post_type: "General Social Media"
+post_date: 22-12-2026
+publishing_time: "10:00 AM"
 subcategory: "feature-tip"
 cta: "Book a demo"
 link_url: "https://www.vineforce.net/teams"
 hashtags: ["#VineforceTeams", "#HybridWorkTools", "#TaskManagement", "#WorkforceManagement"]
 media:
-  - ./creative.png
+  - ./22-12-2026.png
 target_accounts:
   - PROJECT
 target_platforms:

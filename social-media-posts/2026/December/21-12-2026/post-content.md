@@ -3,10 +3,15 @@ title: "Automated Timesheets with Vineforce Teams"
 headline: "Stop chasing timesheets. Let the hours add up themselves."
 description: "How Vineforce Teams helps managers replace end-of-week timesheet chasing with automatic time tracking."
 category: vineforce-teams
+post_type: "General Social Media"
+post_date: 21-12-2026
+publishing_time: "10:00 AM"
 subcategory: "feature-tip"
 cta: "Book a demo"
 link_url: "https://www.vineforce.net/teams"
 hashtags: ["#VineforceTeams", "#EmployeeTimeTracking", "#HybridWorkTools", "#TeamProductivity"]
+media:
+  - ./21-12-2026.png
 target_accounts:
   - PROJECT
 target_platforms:

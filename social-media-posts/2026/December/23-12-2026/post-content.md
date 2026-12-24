@@ -3,10 +3,15 @@ title: "Christmas Greetings from Vineforce"
 headline: "Merry Christmas from all of us at Vineforce"
 description: "A warm holiday message thanking clients, partners and the Vineforce team for a great year."
 category: festival
+post_type: "Festival Post"
+post_date: 23-12-2026
+publishing_time: "10:00 AM"
 subcategory: "christmas"
 cta: "Wishing you a joyful holiday season"
 link_url: "https://vineforce.net"
 hashtags: ["#MerryChristmas", "#Vineforce", "#HappyHolidays", "#Salesforce"]
+media:
+  - ./23-12-2026.png
 target_accounts:
   - DEFAULT
 target_platforms:
