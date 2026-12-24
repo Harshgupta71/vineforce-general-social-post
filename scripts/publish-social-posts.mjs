@@ -13,12 +13,14 @@ import path from 'node:path';
 import {
   ROOT_DIR,
   VALID_PLATFORMS,
+  parseDdMmYyyy,
   parsePostMarkdown,
   resolveMediaUrl,
   safeMessage,
   updateFrontmatterStatus,
   walkPostFiles,
 } from './lib/common.mjs';
+import { syncAllMonthlyPostDetails } from './sync-post-details.mjs';
 import { fetchBufferProfiles, isBufferConfigured, publishToBufferProfile } from './lib/buffer.mjs';
 
 const INDEX_JSON_PATH = path.join(ROOT_DIR, 'index/social-index.json');
@@ -118,7 +120,7 @@ function detectAddedPostFiles(baseRef, headRef) {
   }
   const out = execFileSync(
     'git',
-    ['diff', '--name-status', '--diff-filter=A', baseRef, headRef, '--', 'posts/'],
+    ['diff', '--name-status', '--diff-filter=A', baseRef, headRef, '--', 'social-media-posts/', 'posts/'],
     { cwd: ROOT_DIR, encoding: 'utf8' },
   );
   return out
@@ -126,7 +128,7 @@ function detectAddedPostFiles(baseRef, headRef) {
     .map((line) => line.trim())
     .filter(Boolean)
     .map((line) => line.split(/\s+/)[1])
-    .filter((rel) => rel && rel.endsWith('.md'))
+    .filter((rel) => rel && rel.endsWith('.md') && !rel.endsWith('/post-details.md'))
     .map((rel) => path.join(ROOT_DIR, rel))
     .filter((abs) => fs.existsSync(abs));
 }
@@ -136,7 +138,10 @@ function loadPost(filePath) {
   const { frontmatter: fm, sections } = parsePostMarkdown(filePath);
   const baseName = path.basename(filePath);
   const dirName = path.basename(path.dirname(filePath));
-  const dateFromName = baseName === 'post.md' ? dirName.slice(0, 10) : baseName.slice(0, 10);
+  const ddMm = parseDdMmYyyy(fm.post_date || dirName);
+  const isoDate = ddMm
+    ? `${ddMm.year}-${ddMm.month}-${ddMm.day}`
+    : (baseName === 'post.md' ? dirName.slice(0, 10) : baseName.slice(0, 10));
   const rawMedia = Array.isArray(fm.media) ? fm.media : [];
   const media = rawMedia
     .map((m) => resolveMediaUrl(m, filePath))
@@ -145,11 +150,11 @@ function loadPost(filePath) {
   return {
     file: rel,
     absPath: filePath,
-    title: fm.title || (baseName === 'post.md' ? dirName : path.basename(filePath, '.md')),
+    title: fm.title || (baseName === 'post.md' || baseName === 'post-content.md' ? dirName : path.basename(filePath, '.md')),
     headline: fm.headline || '',
     description: fm.description || '',
-    category: fm.category || 'vineforce',
-    project: (fm.project || fm.category || 'vineforce').toUpperCase().replace(/-/g, '_'),
+    category: fm.category || 'vineforce-teams',
+    project: (fm.project || fm.category || 'vineforce-teams').toUpperCase().replace(/-/g, '_'),
     subcategory: fm.subcategory || '',
     cta: fm.cta || '',
     hashtags: Array.isArray(fm.hashtags) ? fm.hashtags : [],
@@ -162,7 +167,7 @@ function loadPost(filePath) {
     linkUrl: fm.link_url || '',
     media,
     status: fm.status || 'draft',
-    createdDate: fm.created_date || dateFromName,
+    createdDate: fm.created_date || isoDate,
     captions: sections,
   };
 }
@@ -337,6 +342,7 @@ async function main() {
       record.status = computeOverallStatus(record);
       updateFrontmatterStatus(post.absPath, record.status);
       writeIndex(index);
+      syncAllMonthlyPostDetails();
     };
 
     await publishPostForAccount(post, record, failures, profiles, save, opts.accountName);

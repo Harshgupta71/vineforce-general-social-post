@@ -201,16 +201,39 @@ export function resolveMediaUrl(mediaEntry, postAbsPath, repoSlug = process.env.
   return `https://raw.githubusercontent.com/${repoSlug}/${branch}/${relMedia}`;
 }
 
-export function walkPostFiles(postsRoot = path.join(ROOT_DIR, 'posts')) {
-  if (!fs.existsSync(postsRoot)) return [];
+export const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+export function parseDdMmYyyy(dateStr) {
+  const m = String(dateStr || '').trim().match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const year = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) {
+    return null;
+  }
+  return { day: m[1], month: m[2], year: m[3], monthName: MONTH_NAMES[month - 1] };
+}
+
+export function walkPostFiles() {
+  const roots = [path.join(ROOT_DIR, 'social-media-posts'), path.join(ROOT_DIR, 'posts')];
   const results = [];
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (entry.isFile() && entry.name.endsWith('.md')) results.push(full);
+      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== 'post-details.md') {
+        results.push(full);
+      }
     }
   }
-  walk(postsRoot);
+  for (const r of roots) {
+    if (fs.existsSync(r)) walk(r);
+  }
   return results.sort();
 }

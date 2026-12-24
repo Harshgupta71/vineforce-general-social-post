@@ -47,7 +47,7 @@ Study layout, typography, and B2B SaaS visual presentation from (without copying
 ---
 
 ## 5. Automated Creative Generation
-If a genuine screenshot/photo is not already supplied, generate `creative.png` next to `post.md` using:
+If a genuine screenshot/photo is not already supplied, generate `<DD-MM-YYYY>.png` next to `post-content.md` using:
 ```bash
-npm install --no-audit --no-fund && node scripts/create-creative.mjs --post posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md
+npm install --no-audit --no-fund && node scripts/create-creative.mjs --post social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/post-content.md
 ```

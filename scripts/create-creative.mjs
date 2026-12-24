@@ -104,7 +104,10 @@ async function main() {
     subtext = subtext || fm.description || '';
     cta = cta || fm.cta || '';
     eyebrow = eyebrow || (fm.subcategory ? String(fm.subcategory).toUpperCase() : '');
-    outPath = outPath || path.join(path.dirname(absPost), 'creative.png');
+    const postDir = path.dirname(absPost);
+    const folderName = path.basename(postDir);
+    const defaultBanner = /^\d{2}-\d{2}-\d{4}$/.test(folderName) ? `${folderName}.png` : 'creative.png';
+    outPath = outPath || path.join(postDir, defaultBanner);
   }
 
   if (!outPath) {

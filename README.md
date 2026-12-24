@@ -11,7 +11,8 @@ Centralized GitHub-based content management, category archive, PR approval, and 
 
 | Command | Purpose |
 | :--- | :--- |
-| `node scripts/validate-posts.mjs` | Validate post paths, categories, frontmatter, media files, and platform character limits |
+| `node scripts/sync-post-details.mjs` | Automatically update each month's `post-details.md` table |
+| `node scripts/validate-posts.mjs` | Validate post paths, date folders, `post-details.md`, media files, and character limits |
 | `node scripts/create-creative.mjs --post <path>` | Generate a branded `creative.png` embedding the official unmodified logo (`npm install` required once) |
 | `node scripts/publish-social-posts.mjs --dry-run` | Preview pending posts and captions without calling Buffer |
 | `node scripts/publish-social-posts.mjs --verify-buffer` | Verify configured Buffer accounts and connected channels |
@@ -33,17 +34,19 @@ vineforce-general-social-post/
 ├── index/
 │   ├── social-index.json           # Machine-readable master index & dedup log
 │   └── SOCIAL-INDEX.md             # Human-readable master status table
-├── posts/
-│   ├── vineforce/                  # Company updates
-│   ├── vineforce-teams/            # Vineforce Teams product features
-│   ├── job/                        # Job openings & hiring posts
-│   ├── educational/                # Educational & informational posts
-│   ├── festival/                   # Festival & seasonal posts
-│   └── promotional/                # Promotional & marketing campaigns
+├── social-media-posts/
+│   └── <YYYY>/
+│       └── <MMMM>/
+│           ├── <DD-MM-YYYY>/
+│           │   ├── post-content.md
+│           │   └── <DD-MM-YYYY>.png
+│           └── post-details.md
 ├── scripts/
 │   ├── lib/buffer.mjs              # Multi-account Buffer GraphQL client
 │   ├── lib/common.mjs              # Frontmatter parser, media URL resolver & retry helpers
+│   ├── create-creative.mjs         # Branded <DD-MM-YYYY>.png banner generator
 │   ├── publish-social-posts.mjs    # Buffer publishing & index/status updater
+│   ├── sync-post-details.mjs       # Monthly post-details.md table generator
 │   └── validate-posts.mjs          # PR validation script
 ├── templates/post-template.md      # Standard post bundle template
 ├── social-media-topics.md          # Manual weekly topics & custom instructions table
@@ -52,17 +55,25 @@ vineforce-general-social-post/
 
 ---
 
-## Task 2 – Category-Wise Storage & Post Bundle Format
+## Task 2 – Year/Month Date-Based Storage & `post-details.md`
 
-Every post stores **both its complete content and original creative image** together inside its category folder:
+Every post is stored by its scheduled publishing date (`DD-MM-YYYY`) inside `social-media-posts/<YYYY>/<MMMM>/`:
 
 ```text
-posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
-├── post.md          # Complete metadata, headline, description, CTA, hashtags & captions
-└── creative.png     # Original post image / creative (or .jpg / .webp)
+social-media-posts/
+├── 2026/December/
+│   ├── 28-12-2026/
+│   │   ├── post-content.md
+│   │   └── 28-12-2026.png
+│   └── post-details.md
+└── 2027/January/
+    ├── 01-01-2027/
+    │   ├── post-content.md
+    │   └── 01-01-2027.png
+    └── post-details.md
 ```
 
-*(Single-file `posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>.md` is also supported when no local image is needed.)*
+- **Monthly `post-details.md`:** Maintained automatically via `node scripts/sync-post-details.mjs` with columns `S. No. | Post Date | Post Name | Banner Name | Post Type | Publishing Time` (keeping `Post Name` and date-based `Banner Name` separate with zero duplicate dates).
 
 | Category | Scope |
 | :--- | :--- |
