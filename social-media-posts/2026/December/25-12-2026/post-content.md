@@ -23,7 +23,7 @@ target_platforms:
   - mastodon
 publish_mode: direct
 scheduled_at: ""
-status: draft
+status: failed
 created_date: 2026-12-24
 source: claude
 ---

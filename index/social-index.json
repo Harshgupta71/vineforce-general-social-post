@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:15:37.905Z",
+  "updatedAt": "2026-12-24T19:37:58.387Z",
   "posts": {
     "social-media-posts/2026/December/21-12-2026/post-content.md": {
       "file": "social-media-posts/2026/December/21-12-2026/post-content.md",
@@ -184,6 +184,74 @@
             "attempts": 1
           },
           "facebook": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          }
+        }
+      }
+    },
+    "social-media-posts/2026/December/25-12-2026/post-content.md": {
+      "file": "social-media-posts/2026/December/25-12-2026/post-content.md",
+      "title": "Holiday Handover Checklist for Teams",
+      "headline": "Going on leave? Hand over the work, not the guesswork.",
+      "category": "vineforce-teams",
+      "subcategory": "team-tip",
+      "cta": "Save the checklist",
+      "hashtags": [
+        "#VineforceTeams",
+        "#TeamProductivity",
+        "#RemoteWork",
+        "#WorkforceManagement"
+      ],
+      "media": [
+        "https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/social-media-posts/2026/December/25-12-2026/25-12-2026.png"
+      ],
+      "createdDate": "2026-12-24",
+      "publishMode": "direct",
+      "scheduledAt": "",
+      "targetAccounts": [
+        "PROJECT"
+      ],
+      "targetPlatforms": [
+        "linkedin",
+        "x",
+        "facebook",
+        "threads",
+        "bluesky",
+        "mastodon"
+      ],
+      "status": "failed",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "x": {
+            "status": "failed",
+            "attempts": 1,
+            "lastAttemptAt": "2026-12-24T19:37:58.146Z",
+            "error": "Buffer publish error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
+          },
+          "facebook": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "threads": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "bluesky": {
+            "status": "failed",
+            "attempts": 1,
+            "lastAttemptAt": "2026-12-24T19:37:58.383Z",
+            "error": "Buffer publish error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
+          },
+          "mastodon": {
             "status": "pending",
             "attempts": 0,
             "error": "Profile not connected in Buffer"
