@@ -1,22 +1,40 @@
 # Vineforce General Social Media Hub (`vineforce-general-social-post`)
 
-Centralized GitHub-based content management, category archive, PR approval, and automated Buffer publishing system for **general social media posts** across **LinkedIn, X, Facebook, Threads, Bluesky, and Mastodon**.
+Centralized GitHub-based content management, PR approval, and automated Buffer publishing system for **general social media posts** (Vineforce & Vineforce Teams only) across **LinkedIn, X, Facebook, Threads, Bluesky, and Mastodon**.
+
+## End-to-End Weekly Flow (A to Z)
+
+```text
+1. Scheduler Runs (1:00 AM / Weekly)
+   └─ Checks: (1) Upcoming Festivals → (2) social-media-topics.md → (3) Topic & Intent Dedup → (4) 7 Posts Total
+2. Date-Wise Storage
+   └─ Saves each post in social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/ (post-content.md + <DD-MM-YYYY>.png)
+   └─ Updates monthly social-media-posts/<YYYY>/<MMMM>/post-details.md table
+3. Single Weekly PR
+   └─ All 7 posts + banners + post-details.md go into ONE branch (social/<YYYY-MM-DD>-weekly-posts) and ONE PR
+4. Review & Merge
+   └─ validate-pr.yml checks all 7 posts; human reviews & merges ONE PR to main
+5. Recurring 30-Minute Auto-Publishing
+   └─ publish-social-post.yml runs every 30 min (cron: '*/30 * * * *')
+   └─ Checks today's IST date (DD-MM-YYYY) on main → if a pending post exists for today, publishes to Buffer!
+```
 
 ---
 
 ## Task 1 – Repository Structure & Setup
 
-- **Runtime:** Node.js `>=22` (zero external npm dependencies; uses native `fetch` and `fs`).
+- **Runtime:** Node.js `>=22` (uses native `fetch` and `fs`; `sharp` is used for `<DD-MM-YYYY>.png` banner generation).
 - **Common Commands:**
 
 | Command | Purpose |
 | :--- | :--- |
 | `node scripts/sync-post-details.mjs` | Automatically update each month's `post-details.md` table |
 | `node scripts/validate-posts.mjs` | Validate post paths, date folders, `post-details.md`, media files, and character limits |
-| `node scripts/create-creative.mjs --post <path>` | Generate a branded `creative.png` embedding the official unmodified logo (`npm install` required once) |
-| `node scripts/publish-social-posts.mjs --dry-run` | Preview pending posts and captions without calling Buffer |
+| `node scripts/create-creative.mjs --post <path>` | Generate a branded `<DD-MM-YYYY>.png` embedding the official unmodified logo (`npm install` required once) |
+| `node scripts/publish-social-posts.mjs --today-ist --check-only` | Check whether an unposted post exists on `main` for today's IST date |
+| `node scripts/publish-social-posts.mjs --date <DD-MM-YYYY> --dry-run` | Preview captions for a specific date without calling Buffer |
 | `node scripts/publish-social-posts.mjs --verify-buffer` | Verify configured Buffer accounts and connected channels |
-| `node scripts/publish-social-posts.mjs --post <path>` | Manually publish or retry a specific `post.md` file |
+| `node scripts/publish-social-posts.mjs --post <path>` | Manually publish or retry a specific `post-content.md` file |
 
 - **Directory Layout:**
 
@@ -29,7 +47,7 @@ vineforce-general-social-post/
 │   └── hashtag-guidelines.md       # Hashtag & keyword research guidelines
 ├── .github/workflows/
 │   ├── validate-pr.yml             # PR validation gate
-│   └── publish-social-post.yml     # Automated Buffer publishing on merge to main
+│   └── publish-social-post.yml     # Recurring 30-min Buffer publisher for today's IST date
 ├── docs/social-workflow.md         # Claude & single weekly PR workflow rules
 ├── index/
 │   ├── social-index.json           # Machine-readable master index & dedup log
@@ -84,9 +102,9 @@ social-media-posts/
 | `festival` | Holiday, cultural, and seasonal greetings |
 | `promotional` | Campaigns, product launches, demo/offer CTAs |
 
-**Hybrid Classification (AI Context + Validation Guardrails):**
-1. Claude classifies each post using **post content + hashtags + creative image** into one primary `category` (and optional `subcategory`).
-2. `scripts/validate-posts.mjs` verifies that the frontmatter `category` matches the folder path and that referenced local `media` files exist.
+**Post Validation & Classification:**
+1. Each post carries a primary `category` (`vineforce`, `vineforce-teams`, `job`, `educational`, `festival`, `promotional`) and `post_type` (`General Social Media`, `Festival Post`, `Educational Post`, `Promotional Post`, `Job Post`).
+2. `scripts/validate-posts.mjs` verifies the `social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/` structure, `post-content.md`, `<DD-MM-YYYY>.png`, `post-details.md` sync, platform character limits, and required fields.
 
 ---
 
@@ -110,9 +128,9 @@ You can switch between projects by changing **only ONE GitHub Variable (`ACTIVE_
 
 | `ACTIVE_PROJECT` Value | Buffer Tokens Used Automatically | Posts Published |
 | :--- | :--- | :--- |
-| `VINEFORCE` | `BUFFER_ACCESS_TOKEN_VINEFORCE_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_2` | `posts/vineforce/...` only |
-| `VINEFORCE_TEAMS` | `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_2` | `posts/vineforce-teams/...` only |
-| `DEFAULT` *(fallback)* | `BUFFER_ACCESS_TOKEN` (or `vars.BUFFER_ACCOUNTS`) | All pending posts |
+| `VINEFORCE` | `BUFFER_ACCESS_TOKEN_VINEFORCE_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_2` | `vineforce` project posts only |
+| `VINEFORCE_TEAMS` | `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_2` | `vineforce-teams` project posts only |
+| `DEFAULT` *(fallback)* | `BUFFER_ACCESS_TOKEN` (or `vars.BUFFER_ACCOUNTS`) | All pending posts for today's IST date |
 
 **How to switch projects (1 variable change):**
 1. Open **Settings → Secrets and variables → Actions → Variables** on `Vineforce/vineforce-general-social-post`.
@@ -124,11 +142,12 @@ You can switch between projects by changing **only ONE GitHub Variable (`ACTIVE_
 
 - **Workflows:**
   - `.github/workflows/validate-pr.yml` runs `node scripts/validate-posts.mjs` on every PR targeting `main`.
-  - `.github/workflows/publish-social-post.yml` runs on `push` to `main` (`posts/**`) and `workflow_dispatch` (`project`, `post_path`, `verify_only`, `dry_run`).
+  - `.github/workflows/publish-social-post.yml` runs automatically as a **recurring job every 30 minutes** (`cron: '*/30 * * * *'`). On each run, it checks `--today-ist --check-only` on `main`; if a merged post matching today's IST date (`DD-MM-YYYY`) is pending, it publishes it to Buffer immediately.
+  - Merging the weekly PR onto `main` **does not** immediately fire all 7 posts at once — each post waits until its own scheduled IST date (`DD-MM-YYYY`). For immediate manual testing right after merging a PR, run **Actions → Publish Approved Social Posts via Buffer → Run workflow** (`workflow_dispatch`, with optional `project`, `post_path`, `date`, `verify_only`, `dry_run`).
 - **Publishing Modes:**
-  - **`publish_mode: direct` (Default):** Publishes immediately via Buffer (`mode: shareNow`) to avoid Buffer queue/slot limits.
+  - **`publish_mode: direct` (Default):** Publishes immediately via Buffer (`mode: shareNow`) when the recurring 30-minute job picks up today's post.
   - **`publish_mode: scheduled` (Optional):** Uses `mode: customScheduled` with `dueAt: <scheduled_at>` (ISO-8601 UTC timestamp).
-- **Media Resolution:** Relative paths like `./creative.png` in `media` are automatically converted to `https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/...` for Buffer's `assets.images` API.
+- **Media Resolution:** Relative paths like `./28-12-2026.png` in `media` are automatically converted to `https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/...` for Buffer's image asset API.
 - **Configured Variables & Secrets (`Settings → Secrets and variables → Actions`):**
 
 | Type | Name | Purpose |
@@ -143,7 +162,7 @@ You can switch between projects by changing **only ONE GitHub Variable (`ACTIVE_
 
 ## Task 5 – Status Tracking, Error Handling & Duplicate Prevention
 
-- **GitHub Backup First:** Every post and creative is committed under `posts/` before Buffer is called.
-- **Per-Platform Persistence:** After each platform publishes, `scripts/publish-social-posts.mjs` updates `index/social-index.json`, `index/SOCIAL-INDEX.md`, and the post's frontmatter `status` (`published`, `partial`, or `failed`).
-- **Duplicate Prevention:** Before calling Buffer for any `(post, account, platform)`, the script checks `index/social-index.json` and skips any combination already marked `posted`.
+- **GitHub Backup First:** Every post (`post-content.md` + `<DD-MM-YYYY>.png`) is committed under `social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/` and merged via PR before Buffer is called.
+- **Per-Platform Persistence:** After each platform publishes, `scripts/publish-social-posts.mjs` updates `index/social-index.json`, `index/SOCIAL-INDEX.md`, `post-details.md`, and the post's frontmatter `status` (`published`, `partial`, or `failed`).
+- **Duplicate & Re-Run Prevention:** Before calling Buffer for any `(post, account, platform)`, the script checks `index/social-index.json` and skips any combination already marked `posted`. Recurring date-filtered checks (`--today-ist` / `--date`) also skip platforms marked `Profile not connected in Buffer` so already-published posts never re-trigger every 30 minutes.
 - **Retries & Security:** Transient HTTP 429/5xx errors are retried with exponential backoff (`scripts/lib/common.mjs`), 4xx errors fail fast, and Bearer tokens are redacted from all logs.
