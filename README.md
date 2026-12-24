@@ -5,7 +5,7 @@ Centralized GitHub-based content management, PR approval, and automated Buffer p
 ## End-to-End Weekly Flow (A to Z)
 
 ```text
-1. Scheduler Runs (1:00 AM / Weekly)
+1. Scheduler Runs (Weekly / On-Demand)
    └─ Checks: (1) Upcoming Festivals → (2) social-media-topics.md → (3) Topic & Intent Dedup → (4) 7 Posts Total
 2. Date-Wise Storage
    └─ Saves each post in social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/ (post-content.md + <DD-MM-YYYY>.png)
