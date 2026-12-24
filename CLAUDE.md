@@ -11,7 +11,7 @@ Always read and follow all four skill files in `social-media-skills/` before gen
 
 ## Workflow Instructions
 - Always read and follow `docs/social-workflow.md`, `social-media-topics.md`, and `templates/post-template.md`.
-- **Execution order:** Check `social-media-topics.md` (`Status: planned`) first → research upcoming festivals/occasions for the target week → check `index/social-index.json` + open PRs + current week's posts to prevent repetition → generate remaining posts up to **exactly 7 posts per week** (prioritizing Vineforce Teams).
+- **Execution order:** Research upcoming festivals/occasions for the target week **first priority** → check `social-media-topics.md` (`Status: planned`) and include all manual topics for that week → check `index/social-index.json` + open PRs + current week's posts to prevent **topic and content-intent repetition** → generate remaining posts up to **exactly 7 posts per week** (prioritizing Vineforce Teams).
 - Save each post's complete content and date-named banner image together under:
   `social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/post-content.md` and `<DD-MM-YYYY>.png`.
 - If a genuine screenshot/photo is not already supplied, generate `<DD-MM-YYYY>.png` using:

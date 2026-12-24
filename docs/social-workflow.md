@@ -21,21 +21,26 @@ Never mix branding, URLs, or visual themes between **Vineforce Teams** and **Vin
 
 Every weekly scheduler run **must** follow these steps in order:
 
-1. **Manual Topic File Verification (`social-media-topics.md`):**
-   - Read `social-media-topics.md` first.
-   - Claim any rows with `Status: planned` (prioritizing rows whose `Date` falls in the upcoming 7-day target week, ordered `High` → `Medium` → `Low`), up to `7` total posts.
-   - Follow the exact topic, brand, category, and caption/specific instructions written in that row.
-   - On that post's PR branch, update the row's `Status` from `planned` to `PR-created`.
-
-2. **Upcoming Festival & Special Occasion Verification:**
-   - Research upcoming festivals, holidays, and important occasions online for the upcoming 7-day target week (for example, New Year, Republic Day, Diwali, Christmas).
-   - If a festival or special occasion falls in the target week (and is not already covered by a manual row in Step 1), create a dedicated festival post for Vineforce and/or Vineforce Teams (`category: festival`).
+1. **Weekly Festival & Special Occasion Check (First Priority):**
+   - Research upcoming festivals, holidays, and important occasions online for the upcoming 7-day target week (for example: 1 January – New Year's Day, 13 January – Makar Sankranti, 26 January – India's Republic Day, Diwali, Christmas).
+   - If a festival or special occasion falls in the target week, create a dedicated festival post for Vineforce and/or Vineforce Teams (`category: festival`).
    - Count festival posts toward the **7** weekly posts (for example: `1 festival + 6 regular = 7 total`).
 
-3. **Weekly Topic Repetition Prevention:**
+2. **Manual Topic File Verification (`social-media-topics.md`):**
+   - After checking festivals, read `social-media-topics.md`.
+   - Use all manually provided rows with `Status: planned` whose `Date` falls in the upcoming 7-day target week (ordered `High` → `Medium` → `Low`) — never ignore or replace manually added topics.
+   - Follow the exact topic, brand, category, and caption/specific instructions written in each row.
+   - On that post's PR branch, update the row's `Status` from `planned` to `PR-created`.
+
+3. **Weekly Topic & Content-Intent Repetition Prevention:**
    - Check `index/social-index.json`, open PRs (`gh pr list --state open`), remote branches (`git ls-remote --heads origin "refs/heads/social/*"`), and all posts already selected for the current week.
    - **Duplicate-run guard:** If remote branches for today's UTC run date (`refs/heads/social/<YYYY-MM-DD>-*`) already exist, stop and report that today's batch already exists.
-   - Never repeat the same feature, topic, or content angle within the same week (for example, if an Idle Detection post is already created/queued this week, do not create another Idle Detection post that week).
+   - Before generating each additional post, check:
+     - Is the topic already covered this week?
+     - Is the main purpose or search/content intent the same?
+     - Are the captions and messaging communicating the same idea?
+   - Different posts can cover the same broad subject (such as employee time tracking), **only if their intentions are different** (for example: Post 1 Informational – *Why employee time tracking matters*, Post 2 Buyer-focused – *What to check before choosing time tracking software*).
+   - **Main rule:** No repeated topics or repeated content intentions within the same week.
 
 4. **Generate Remaining Posts (Exact Weekly Total = 7):**
    - Fill `7 - (manual_count + festival_count)` remaining slots following `social-media-skills/` (`copywriting.md`, `banner-design.md`, `platform-guidelines.md`, `hashtag-guidelines.md`), prioritizing **Vineforce Teams** content with occasional **Vineforce** company updates.
