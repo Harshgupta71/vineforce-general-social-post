@@ -2,8 +2,8 @@ name: Publish Approved Social Posts via Buffer
 
 on:
   schedule:
-    # Runs daily at 10:00 AM IST (04:30 AM UTC)
-    - cron: '30 4 * * *'
+    # Recurring job: runs every 30 minutes to check for pending posts for today's IST date
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       project:

@@ -190,14 +190,19 @@ function matchesActiveProject(post, activeProject) {
   return post.project === activeProject;
 }
 
-function needsPublishForAccount(post, record, accountName, activeProject) {
+function needsPublishForAccount(post, record, accountName, activeProject, skipUnconnected = false) {
   if (!matchesActiveProject(post, activeProject)) return false;
   const targetsAccount =
     post.targetAccounts.includes(accountName) || post.targetAccounts.includes('PROJECT');
   if (!targetsAccount) return false;
   if (post.targetPlatforms.length === 0) return false;
   const acctPlatforms = record?.accounts?.[accountName] || {};
-  return post.targetPlatforms.some((plat) => acctPlatforms[plat]?.status !== 'posted');
+  return post.targetPlatforms.some((plat) => {
+    const entry = acctPlatforms[plat];
+    if (entry?.status === 'posted') return false;
+    if (skipUnconnected && entry?.error === 'Profile not connected in Buffer') return false;
+    return true;
+  });
 }
 
 async function publishPostForAccount(post, record, failures, profiles, save, accountName) {
@@ -285,12 +290,14 @@ async function main() {
     console.log(`Filtered posts for IST date ${opts.targetDate}: ${posts.length} matching post(s).`);
   }
 
+  const skipUnconnected = Boolean(opts.targetDate && !opts.targetPost);
+
   if (opts.checkOnly) {
     const pending = posts.filter((p) => {
       if (!matchesActiveProject(p, opts.activeProject)) return false;
       const rec = index.posts[p.file];
       const acctList = p.targetAccounts.includes('PROJECT') ? [opts.accountName] : p.targetAccounts;
-      return acctList.some((acct) => needsPublishForAccount(p, rec, acct, opts.activeProject));
+      return acctList.some((acct) => needsPublishForAccount(p, rec, acct, opts.activeProject, skipUnconnected));
     });
     writeGithubOutputs({ has_new: String(pending.length > 0), count: String(pending.length) });
     console.log(`Check-only result: has_new=${pending.length > 0} (${pending.length} post(s))`);
@@ -298,7 +305,7 @@ async function main() {
   }
 
   const targets = posts.filter((p) =>
-    needsPublishForAccount(p, index.posts[p.file], opts.accountName, opts.activeProject),
+    needsPublishForAccount(p, index.posts[p.file], opts.accountName, opts.activeProject, skipUnconnected),
   );
   if (targets.length === 0) {
     console.log(`No pending social posts for account "${opts.accountName}".`);
