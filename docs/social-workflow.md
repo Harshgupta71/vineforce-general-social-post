@@ -34,7 +34,7 @@ Every weekly scheduler run **must** follow these steps in order:
 
 3. **Weekly Topic & Content-Intent Repetition Prevention:**
    - Check `index/social-index.json`, open PRs (`gh pr list --state open`), remote branches (`git ls-remote --heads origin "refs/heads/social/*"`), and all posts already selected for the current week.
-   - **Duplicate-run guard:** If remote branches for today's UTC run date (`refs/heads/social/<YYYY-MM-DD>-*`) already exist, stop and report that today's batch already exists.
+   - **Duplicate-run guard:** If a remote branch for today's UTC run date (`refs/heads/social/<YYYY-MM-DD>-weekly-posts` or `refs/heads/social/<YYYY-MM-DD>-*`) already exists, stop and report that this week's batch already exists.
    - Before generating each additional post, check:
      - Is the topic already covered this week?
      - Is the main purpose or search/content intent the same?
@@ -63,8 +63,11 @@ Every weekly scheduler run **must** follow these steps in order:
      node scripts/sync-post-details.mjs
      ```
 
-6. **Sequential Stacked Branching (`origin/main` → Branch 1 → ... → Branch 7):**
+6. **Single Weekly Branch & Single Pull Request (`origin/main` → 1 Weekly PR):**
    - Never push directly to `main`, and never merge, approve, or force-push PRs.
-   - Branch `i` (`social/<YYYY-MM-DD>-<i>-<slug>`) is cut from `origin/main` (for `i = 1`) or Branch `i - 1` (for `i > 1`).
-   - Run `node scripts/sync-post-details.mjs` and `node scripts/validate-posts.mjs` on each branch, commit once, push, and open a ready-for-review PR targeting `main` (for `i > 1`, note `"Depends on #<prev>; merge after it"`).
-   - Human reviewers merge **PR #1 → ... → PR #7** in order using **Create a merge commit**.
+   - **Strictly one PR per week:** Do **not** create separate branches or separate PRs for individual posts.
+   - Cut **one single branch** from `origin/main`: `social/<YYYY-MM-DD>-weekly-posts`.
+   - Include all **7** generated date-wise post folders (`social-media-posts/<YYYY>/<MMMM>/<DD-MM-YYYY>/post-content.md` and `<DD-MM-YYYY>.png`), the updated monthly `post-details.md`, and any `social-media-topics.md` status updates in this single branch.
+   - Run `node scripts/sync-post-details.mjs` and `node scripts/validate-posts.mjs` (must pass with 0 errors).
+   - Commit once, push `social/<YYYY-MM-DD>-weekly-posts`, and open **one ready-for-review Pull Request** targeting `main`.
+   - The PR description **must** clearly list all 7 post dates and post names (for example, in a summary table with `S. No. | Post Date | Post Name | Banner Name | Post Type`) so reviewers can review, approve, and merge all 7 posts together in one PR.

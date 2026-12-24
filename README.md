@@ -30,7 +30,7 @@ vineforce-general-social-post/
 ├── .github/workflows/
 │   ├── validate-pr.yml             # PR validation gate
 │   └── publish-social-post.yml     # Automated Buffer publishing on merge to main
-├── docs/social-workflow.md         # Claude & stacked-PR workflow rules
+├── docs/social-workflow.md         # Claude & single weekly PR workflow rules
 ├── index/
 │   ├── social-index.json           # Machine-readable master index & dedup log
 │   └── SOCIAL-INDEX.md             # Human-readable master status table
@@ -90,18 +90,17 @@ social-media-posts/
 
 ---
 
-## Task 3 – Claude Content Generation & Sequential PR Workflow
+## Task 3 – Claude Content Generation & Single Weekly PR Workflow
 
 - **Weekly Execution Order (Exact 7 Posts/Week):**
-  1. **Manual Topics (`social-media-topics.md`):** Claims `Status: planned` rows first (prioritized by date & `High → Medium → Low`).
-  2. **Upcoming Festivals & Occasions:** Researches upcoming 7-day festivals/occasions and adds festival posts (counted toward the 7-post weekly total).
-  3. **Weekly Repetition Check:** Inspects `index/social-index.json`, open PRs, and current week's topics so no feature/topic is repeated within the same week.
+  1. **Weekly Festival Check (First Priority):** Researches upcoming 7-day festivals/occasions and adds festival posts (counted toward the 7-post weekly total).
+  2. **Manual Topics (`social-media-topics.md`):** Uses all `Status: planned` manual rows for the target week (ordered `High → Medium → Low`).
+  3. **Weekly Topic & Intent Repetition Check:** Inspects `index/social-index.json`, open PRs, and current week's topics so no topic or content intent is repeated within the same week.
   4. **Brand-Weighted Generation:** Fills remaining slots up to **exactly 7 posts** following `social-media-skills/` (`copywriting.md`, `banner-design.md`, `platform-guidelines.md`, `hashtag-guidelines.md`), prioritizing **Vineforce Teams** with occasional **Vineforce** updates.
-- **Sequential Stacked Branching (`N = 7` Posts per Week):**
-  1. **Branch 1** (`social/<YYYY-MM-DD>-1-<slug>`) is cut from `origin/main` → adds Post 1 bundle → opens **PR #1** targeting `main`.
-  2. **Branch 2** (`social/<YYYY-MM-DD>-2-<slug>`) is cut from **Branch 1** → adds Post 2 bundle → opens **PR #2** (*"Depends on PR #1; merge after it"*).
-  3. **Branch 3..N** continue sequentially from the previous branch.
-- **Approval & Merge:** Merge **PR #1 → PR #2 → ... → PR #N** one by one using **Create a merge commit** (not squash). Only merged posts on `main` enter the Buffer publishing workflow.
+- **Single Weekly Branch & Single PR (`N = 7` Posts in 1 PR):**
+  - Cut **one branch** (`social/<YYYY-MM-DD>-weekly-posts`) from `origin/main` containing all 7 date-wise post folders (`post-content.md` + `<DD-MM-YYYY>.png`) and the updated monthly `post-details.md`.
+  - Open **one Pull Request** targeting `main` with all 7 post dates and post names listed clearly in the PR description.
+- **Approval & Merge:** Review and approve that **one PR** to approve all 7 weekly posts together. Once merged to `main`, all 7 posts enter the approved content on `main`.
 
 ---
 

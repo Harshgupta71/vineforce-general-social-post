@@ -19,5 +19,6 @@ Always read and follow all four skill files in `social-media-skills/` before gen
 - Always run `node scripts/sync-post-details.mjs` so each month's `post-details.md` table stays updated with `S. No. | Post Date | Post Name | Banner Name | Post Type | Publishing Time`.
 - Always include all supported `target_platforms` (`linkedin`, `x`, `facebook`, `threads`, `bluesky`, `mastodon`) with a tailored caption for each (never omit `bluesky` or `x`).
 - Use `target_accounts: [PROJECT]` and `publish_mode: direct` unless a specific future date/time is requested (`publish_mode: scheduled` + `scheduled_at`).
-- Use sequential stacked branches (`origin/main` → `social/<YYYY-MM-DD>-1-<slug>` → ... → `social/<YYYY-MM-DD>-7-<slug>`) and open 1 ready-for-review PR per post.
+- Use **one single weekly branch** (`social/<YYYY-MM-DD>-weekly-posts`) cut from `origin/main` containing all **7** generated posts (their `post-content.md`, `<DD-MM-YYYY>.png`, and updated `post-details.md`), and open **one single ready-for-review PR** targeting `main` (never 7 separate PRs).
+- In the PR description, clearly list all 7 post dates and post names for easy review.
 - Run `node scripts/validate-posts.mjs` before committing and pushing each branch.
