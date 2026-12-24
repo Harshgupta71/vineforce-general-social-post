@@ -6,12 +6,14 @@ Use this workflow when asked to create scheduled or manual general social media 
 - **`POSTS_PER_RUN`: `7`** — Exact total number of general social media posts to generate per weekly run (including manual topics and festival posts). Never generate more than 7 posts in a week.
 - **Brand Mix:** Prioritize **Vineforce Teams** (`vineforce-teams`) content; include **Vineforce** (`vineforce`, `job`, etc.) company posts occasionally at a lower frequency.
 
-## Brand Skills & Design Rules (Mandatory)
-Before drafting, read:
-- `.claude/rules/creative-design.md`
-- The matching brand skill for each post's brand (never mix branding across projects):
-  - **Vineforce Teams:** `.claude/skills/vineforce-teams-social-media/SKILL.md`
-  - **Vineforce:** `.claude/skills/vineforce-social-media/SKILL.md`
+## Social Media Skills (Mandatory — Read Before Generating Any Post)
+Before drafting any post or creative, read and follow **all four** files in `social-media-skills/`:
+- `social-media-skills/copywriting.md` — Captions, hooks, tone of voice, brand details, and CTAs
+- `social-media-skills/banner-design.md` — Creative design, layouts, branding, colours, and image rules
+- `social-media-skills/platform-guidelines.md` — Platform-specific lengths, formatting, and dimensions
+- `social-media-skills/hashtag-guidelines.md` — Keyword/hashtag research, tiers, and limits
+
+Never mix branding, URLs, or visual themes between **Vineforce Teams** and **Vineforce**.
 
 ---
 
@@ -36,7 +38,7 @@ Every weekly scheduler run **must** follow these steps in order:
    - Never repeat the same feature, topic, or content angle within the same week (for example, if an Idle Detection post is already created/queued this week, do not create another Idle Detection post that week).
 
 4. **Generate Remaining Posts (Exact Weekly Total = 7):**
-   - Fill `7 - (manual_count + festival_count)` remaining slots using `.claude/skills/vineforce-teams-social-media/SKILL.md` (primary focus) and `.claude/skills/vineforce-social-media/SKILL.md` (occasional company updates).
+   - Fill `7 - (manual_count + festival_count)` remaining slots following `social-media-skills/` (`copywriting.md`, `banner-design.md`, `platform-guidelines.md`, `hashtag-guidelines.md`), prioritizing **Vineforce Teams** content with occasional **Vineforce** company updates.
    - Maintain variety across features, educational tips, promotional angles, and company/hiring updates.
 
 5. **Draft Each Post Bundle (`posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/`):**

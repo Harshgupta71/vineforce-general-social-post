@@ -21,9 +21,11 @@ Centralized GitHub-based content management, category archive, PR approval, and 
 
 ```text
 vineforce-general-social-post/
-├── .claude/skills/
-│   ├── vineforce-teams-social-media/SKILL.md   # Vineforce Teams Social Media Skills
-│   └── vineforce-social-media/SKILL.md         # Vineforce Social Media Skills
+├── social-media-skills/
+│   ├── copywriting.md              # Captions, hooks, tone of voice & CTAs
+│   ├── banner-design.md            # Banner design, branding, colours & image rules
+│   ├── platform-guidelines.md      # Platform-specific formatting & dimensions
+│   └── hashtag-guidelines.md       # Hashtag & keyword research guidelines
 ├── .github/workflows/
 │   ├── validate-pr.yml             # PR validation gate
 │   └── publish-social-post.yml     # Automated Buffer publishing on merge to main
@@ -83,7 +85,7 @@ posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
   1. **Manual Topics (`social-media-topics.md`):** Claims `Status: planned` rows first (prioritized by date & `High → Medium → Low`).
   2. **Upcoming Festivals & Occasions:** Researches upcoming 7-day festivals/occasions and adds festival posts (counted toward the 7-post weekly total).
   3. **Weekly Repetition Check:** Inspects `index/social-index.json`, open PRs, and current week's topics so no feature/topic is repeated within the same week.
-  4. **Brand-Weighted Generation:** Fills remaining slots up to **exactly 7 posts** using `.claude/skills/vineforce-teams-social-media/SKILL.md` (prioritized) and `.claude/skills/vineforce-social-media/SKILL.md` (occasional company updates).
+  4. **Brand-Weighted Generation:** Fills remaining slots up to **exactly 7 posts** following `social-media-skills/` (`copywriting.md`, `banner-design.md`, `platform-guidelines.md`, `hashtag-guidelines.md`), prioritizing **Vineforce Teams** with occasional **Vineforce** updates.
 - **Sequential Stacked Branching (`N = 7` Posts per Week):**
   1. **Branch 1** (`social/<YYYY-MM-DD>-1-<slug>`) is cut from `origin/main` → adds Post 1 bundle → opens **PR #1** targeting `main`.
   2. **Branch 2** (`social/<YYYY-MM-DD>-2-<slug>`) is cut from **Branch 1** → adds Post 2 bundle → opens **PR #2** (*"Depends on PR #1; merge after it"*).
