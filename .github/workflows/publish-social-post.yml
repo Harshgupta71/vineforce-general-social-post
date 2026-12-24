@@ -167,10 +167,10 @@ jobs:
       - name: Commit index & post status updates
         if: always() && inputs.verify_only != true && inputs.dry_run != true
         run: |
-          if [ -n "$(git status --porcelain index/ social-media-posts/ posts/)" ]; then
+          if [ -n "$(git status --porcelain index/ social-media-posts/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add index/ social-media-posts/ posts/
+            git add index/ social-media-posts/
             git commit -m "chore(social): update publishing status and index [skip ci]"
             for attempt in 1 2 3 4 5; do
               if git pull --rebase origin main && git push origin HEAD:main; then
