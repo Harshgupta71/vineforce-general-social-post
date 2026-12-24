@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:15:37.905Z",
+  "updatedAt": "2026-12-24T06:18:38.615Z",
   "posts": {
     "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md": {
       "file": "posts/festival/2026/2026-12/2026-12-23-christmas-greetings/post.md",
@@ -214,6 +214,34 @@
           }
         }
       }
+    },
+    "vineforce-teams/how-time-tracking-improves-productivity": {
+      "slug": "how-time-tracking-improves-productivity",
+      "title": "How Time Tracking Software Can Improve Business Productivity",
+      "category": "vineforce-teams",
+      "sourceRepo": "Vineforce/vineforce-website-new",
+      "url": "https://www.vineforce.net/teams/blogs/how-time-tracking-improves-productivity",
+      "publishedDate": "2026-12-22",
+      "file": "posts/vineforce-teams/2026/2026-12/2026-12-22-how-time-tracking-improves-productivity.md",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": "posted",
+          "x": "posted",
+          "facebook": "posted",
+          "threads": "pending",
+          "bluesky": "pending",
+          "mastodon": "pending"
+        },
+        "RAMESH": {
+          "linkedin": "pending",
+          "x": "pending",
+          "facebook": "pending",
+          "threads": "posted",
+          "bluesky": "posted",
+          "mastodon": "posted"
+        }
+      },
+      "updatedAt": "2026-12-24T06:18:38.615Z"
     }
   }
 }
