@@ -5,7 +5,7 @@ description: Vineforce Social Media Skills — independent enterprise IT, softwa
 
 # Vineforce Social Media Skills
 
-> **Strict Brand Isolation:** This skill applies **exclusively** to **Vineforce** (`category: vineforce`, plus Vineforce-branded `job`, `educational`, `festival`, and `promotional` posts). Never mix Vineforce Teams SaaS-only product positioning or Kinsmen Corporate Services content into Vineforce posts.
+> **Strict Brand Isolation:** This skill applies **exclusively** to **Vineforce** (`category: vineforce`, plus Vineforce-branded `job`, `educational`, `festival`, and `promotional` posts). Never mix Vineforce Teams SaaS-only product positioning into Vineforce posts.
 
 ---
 
@@ -48,7 +48,7 @@ description: Vineforce Social Media Skills — independent enterprise IT, softwa
 
 ## 4. Visual & Image Design Guidelines (Vineforce Corporate Theme)
 
-- **Visual Identity:** Distinct **Vineforce** corporate engineering theme—deep navy/slate backgrounds or clean white surfaces, Vineforce brand blue/teal accents, sharp geometric typography, and consistent corner logo placement (`vineforce-logo-main`). Keep visually distinct from Vineforce Teams and Kinsmen.
+- **Visual Identity:** Distinct **Vineforce** corporate engineering theme—deep navy/slate backgrounds or clean white surfaces, Vineforce brand blue/teal accents, sharp geometric typography, and consistent corner logo placement (`vineforce-logo-main`). Keep visually distinct from Vineforce Teams.
 - **Realistic, Non-AI Look:** Never use stereotypical glowing sci-fi AI faces or cluttered stock 3D graphics.
 - **Original Visuals:** Use real architecture diagrams, genuine team/office photos, clean code/solution cards, or custom editorial graphics matched to the exact topic.
 - **Dimensions:** `1200x628` or `1600x900` for link/landscape feeds; `1080x1080` or `1080x1350` for square/portrait feeds.

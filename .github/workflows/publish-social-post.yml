@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: 'Project to publish (defaults to vars.ACTIVE_PROJECT: VINEFORCE, KINGSMEN, VINEFORCE_TEAMS, or DEFAULT)'
+        description: 'Project to publish (defaults to vars.ACTIVE_PROJECT: VINEFORCE, VINEFORCE_TEAMS, or DEFAULT)'
         required: false
         type: string
       post_path:
-        description: 'Optional post path (e.g. posts/kingsmen/2026/2026-12/2026-12-21-promo/post.md)'
+        description: 'Optional post path (e.g. posts/vineforce/2026/2026-12/2026-12-21-promo/post.md)'
         required: false
         type: string
       verify_only:
@@ -73,7 +73,6 @@ jobs:
             const defaultMap = {
               DEFAULT: ['DEFAULT'],
               VINEFORCE: ['VINEFORCE_1', 'VINEFORCE_2'],
-              KINGSMEN: ['KINGSMEN', 'KINGSMEN_2'],
               VINEFORCE_TEAMS: ['VINEFORCE_TEAMS_1', 'VINEFORCE_TEAMS_2'],
             };
 
@@ -92,7 +91,7 @@ jobs:
               resolved = process.env.RAW_ACCOUNTS.split(',').map((s) => s.trim()).filter(Boolean);
             }
             if (!resolved) {
-              throw new Error('Unknown ACTIVE_PROJECT: ' + project + '. Expected VINEFORCE, KINGSMEN, VINEFORCE_TEAMS, DEFAULT, or an entry in vars.PROJECT_ACCOUNTS_MAP.');
+              throw new Error('Unknown ACTIVE_PROJECT: ' + project + '. Expected VINEFORCE, VINEFORCE_TEAMS, DEFAULT, or an entry in vars.PROJECT_ACCOUNTS_MAP.');
             }
 
             for (const name of resolved) {

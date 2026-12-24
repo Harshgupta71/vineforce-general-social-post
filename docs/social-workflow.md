@@ -1,6 +1,6 @@
 # General Social Media Post Workflow
 
-Use this workflow when asked to create scheduled or manual general social media post PRs in `Vineforce/vineforce-general-social-post` (do **not** create blog posts here).
+Use this workflow when asked to create scheduled or manual general social media post PRs in `Vineforce/vineforce-general-social-post`.
 
 ## Configuration
 - **`POSTS_PER_RUN`: `3`** — Number of general social media posts to generate per scheduled run across distinct categories.
@@ -11,10 +11,9 @@ Before drafting, read:
 - The matching brand skill for each post's brand (never mix branding across projects):
   - **Vineforce Teams:** `.claude/skills/vineforce-teams-social-media/SKILL.md`
   - **Vineforce:** `.claude/skills/vineforce-social-media/SKILL.md`
-  - **Kingsmen:** `.claude/skills/kingsmen-social-media/SKILL.md`
 
 ## Categories & Bundle Format
-Pick distinct categories across `vineforce`, `vineforce-teams`, `kingsmen`, `job`, `educational`, `festival`, and `promotional`.
+Pick distinct categories across `vineforce`, `vineforce-teams`, `job`, `educational`, `festival`, and `promotional`.
 
 Store each post's complete content and creative image together:
 ```text

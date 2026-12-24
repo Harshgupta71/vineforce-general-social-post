@@ -1,12 +1,11 @@
 # CLAUDE.md
 
-This repository is exclusively for **general social media posts** across three strictly separated brands.
+This repository is exclusively for **general social media posts** across Vineforce and Vineforce Teams.
 
 ## Brand-Specific Social Media Skills (Mandatory)
 Always load and follow the matching skill for the brand you are creating posts for—**never mix branding, URLs, emails, or visual themes across projects**:
 - **Vineforce Teams:** `.claude/skills/vineforce-teams-social-media/SKILL.md`
 - **Vineforce:** `.claude/skills/vineforce-social-media/SKILL.md`
-- **Kingsmen:** `.claude/skills/kingsmen-social-media/SKILL.md`
 
 ## Workflow Instructions
 - Always read and follow `.claude/rules/creative-design.md`, `docs/social-workflow.md`, and `templates/post-template.md`.

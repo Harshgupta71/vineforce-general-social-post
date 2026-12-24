@@ -23,8 +23,7 @@ Centralized GitHub-based content management, category archive, PR approval, and 
 vineforce-general-social-post/
 ├── .claude/skills/
 │   ├── vineforce-teams-social-media/SKILL.md   # Vineforce Teams Social Media Skills
-│   ├── vineforce-social-media/SKILL.md         # Vineforce Social Media Skills
-│   └── kingsmen-social-media/SKILL.md          # Kingsmen Social Media Skills
+│   └── vineforce-social-media/SKILL.md         # Vineforce Social Media Skills
 ├── .github/workflows/
 │   ├── validate-pr.yml             # PR validation gate
 │   └── publish-social-post.yml     # Automated Buffer publishing on merge to main
@@ -35,7 +34,6 @@ vineforce-general-social-post/
 ├── posts/
 │   ├── vineforce/                  # Company updates
 │   ├── vineforce-teams/            # Vineforce Teams product features
-│   ├── kingsmen/                   # Kingsmen project posts
 │   ├── job/                        # Job openings & hiring posts
 │   ├── educational/                # Educational & informational posts
 │   ├── festival/                   # Festival & seasonal posts
@@ -67,7 +65,6 @@ posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
 | :--- | :--- |
 | `vineforce` | Company updates, milestones, culture, announcements |
 | `vineforce-teams` | Vineforce Teams product features, workflows, tips |
-| `kingsmen` | Kingsmen project social posts & updates |
 | `job` | Job openings, hiring campaigns, career posts |
 | `educational` | How-to guides, industry insights, educational posts |
 | `festival` | Holiday, cultural, and seasonal greetings |
@@ -97,13 +94,12 @@ You can switch between projects by changing **only ONE GitHub Variable (`ACTIVE_
 | `ACTIVE_PROJECT` Value | Buffer Tokens Used Automatically | Posts Published |
 | :--- | :--- | :--- |
 | `VINEFORCE` | `BUFFER_ACCESS_TOKEN_VINEFORCE_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_2` | `posts/vineforce/...` only |
-| `KINGSMEN` | `BUFFER_ACCESS_TOKEN_KINGSMEN`, `BUFFER_ACCESS_TOKEN_KINGSMEN_2` | `posts/kingsmen/...` only |
 | `VINEFORCE_TEAMS` | `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_1`, `BUFFER_ACCESS_TOKEN_VINEFORCE_TEAMS_2` | `posts/vineforce-teams/...` only |
 | `DEFAULT` *(fallback)* | `BUFFER_ACCESS_TOKEN` (or `vars.BUFFER_ACCOUNTS`) | All pending posts |
 
 **How to switch projects (1 variable change):**
 1. Open **Settings → Secrets and variables → Actions → Variables** on `Vineforce/vineforce-general-social-post`.
-2. Edit **`ACTIVE_PROJECT`** and set it to `VINEFORCE`, `KINGSMEN`, or `VINEFORCE_TEAMS`.
+2. Edit **`ACTIVE_PROJECT`** and set it to `VINEFORCE` or `VINEFORCE_TEAMS`.
 3. Every post with `target_accounts: [PROJECT]` automatically routes **only** to that project's Buffer tokens—other projects' posts are skipped so cross-project leaks never happen.
 
 **Adding future projects without editing the workflow:**
@@ -120,10 +116,9 @@ You can switch between projects by changing **only ONE GitHub Variable (`ACTIVE_
 
 | Type | Name | Purpose |
 | :--- | :--- | :--- |
-| **Variable** | `ACTIVE_PROJECT` | Single switch variable: `VINEFORCE`, `KINGSMEN`, `VINEFORCE_TEAMS`, or `DEFAULT` |
+| **Variable** | `ACTIVE_PROJECT` | Single switch variable: `VINEFORCE`, `VINEFORCE_TEAMS`, or `DEFAULT` |
 | **Variable** | `PROJECT_ACCOUNTS_MAP` | *(Optional)* JSON map to add future projects without editing workflow YAML |
 | **Secret** | `BUFFER_ACCESS_TOKEN_VINEFORCE_1` / `_2` | Buffer API tokens for `VINEFORCE` |
-| **Secret** | `BUFFER_ACCESS_TOKEN_KINGSMEN` / `_2` | Buffer API tokens for `KINGSMEN` |
 | **Secret** | `BUFFER_ACCESS_TOKEN` | Buffer API token for `DEFAULT` |
 | **Secret** | `BUFFER_PROFILE_IDS_<NAME>` | *(Optional)* Comma-separated channel ID filters per account |
 

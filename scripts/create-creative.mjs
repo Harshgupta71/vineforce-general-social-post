@@ -5,7 +5,7 @@
  *
  * Usage:
  *   node scripts/create-creative.mjs --post posts/vineforce-teams/2026/2026-12/2026-12-21-slug/post.md [--size 1200x627] [--force]
- *   node scripts/create-creative.mjs --category kingsmen --headline "..." --subtext "..." --cta "..." --out creative.png
+ *   node scripts/create-creative.mjs --category vineforce --headline "..." --subtext "..." --cta "..." --out creative.png
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,18 +36,6 @@ const BRAND_THEMES = {
     footerUrl: 'vineforce.net',
     logoFile: 'vineforce.svg',
     defaultEyebrow: 'VINEFORCE',
-  },
-  kingsmen: {
-    bg: '#141923',
-    cardBg: '#1B2230',
-    border: '#2D3748',
-    accent: '#D4AF37',
-    accentSoft: '#2A2414',
-    titleColor: '#F9FAFB',
-    subtextColor: '#D1D5DB',
-    footerUrl: 'kinsmen.in',
-    logoFile: 'kingsmen.png',
-    defaultEyebrow: 'KINSMEN CORPORATE SERVICES',
   },
 };
 

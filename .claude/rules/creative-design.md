@@ -41,7 +41,7 @@ Every creative must include:
 Keep all important text and logos within safe margins.
 
 ## 7. Brand Consistency & Final Quality Check
-- Before designing, verify the brand's **original logo, colour palette, official website, typography, and previous approved designs**—never mix branding across Vineforce, Vineforce Teams, and Kingsmen.
+- Before designing, verify the brand's **original logo, colour palette, official website, typography, and previous approved designs**—never mix branding across Vineforce and Vineforce Teams.
 - Before delivery, verify:
   - Headline is readable and spelling/grammar are 100% accurate.
   - Original logo is sharp and unmodified.

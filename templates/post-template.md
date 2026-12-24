@@ -2,7 +2,7 @@
 title: "Post Title"
 headline: "Short Attention-Grabbing Headline"
 description: "Brief 1-2 sentence summary of the post."
-category: vineforce # vineforce | vineforce-teams | kingsmen | job | educational | festival | promotional
+category: vineforce # vineforce | vineforce-teams | job | educational | festival | promotional
 subcategory: "" # Optional (e.g. hiring, product-launch, diwali, feature-tip)
 cta: "" # Optional Call-To-Action text (e.g. "Apply today" or "Book a demo")
 link_url: "" # Optional destination URL

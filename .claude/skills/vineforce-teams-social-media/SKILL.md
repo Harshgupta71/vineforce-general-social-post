@@ -5,7 +5,7 @@ description: Vineforce Teams Social Media Skills — independent content, keywor
 
 # Vineforce Teams Social Media Skills
 
-> **Strict Brand Isolation:** This skill applies **exclusively** to **Vineforce Teams** (`category: vineforce-teams`). Never mix Vineforce corporate/agency messaging or Kinsmen Corporate Services content, colors, logos, or URLs into Vineforce Teams posts.
+> **Strict Brand Isolation:** This skill applies **exclusively** to **Vineforce Teams** (`category: vineforce-teams`). Never mix Vineforce corporate/agency messaging, colors, logos, or URLs into Vineforce Teams posts.
 
 ---
 
@@ -71,7 +71,7 @@ Before creating or publishing Vineforce Teams content, analyze these 5 Instagram
 
 ## 5. Image Selection, Photography & Visual Guidelines (Vineforce Teams Theme)
 
-- **Visual Identity:** Distinct **Vineforce Teams** B2B SaaS theme—clean light/slate UI surfaces, crisp indigo/blue product accents, modern sans-serif typography, and uncluttered layouts. Keep visually distinct from Vineforce (enterprise IT/cloud) and Kinsmen (corporate/legal/CA).
+- **Visual Identity:** Distinct **Vineforce Teams** B2B SaaS theme—clean light/slate UI surfaces, crisp indigo/blue product accents, modern sans-serif typography, and uncluttered layouts. Keep visually distinct from Vineforce (enterprise IT/cloud).
 - **Strict Image Restrictions (NEVER Use):**
   - Personal photographs, employee photographs, staff portraits, or individual team-member images.
   - Employee celebration photographs, personal lifestyle photographs, or event photographs featuring employees or individuals.
