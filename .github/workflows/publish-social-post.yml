@@ -1,12 +1,9 @@
 name: Publish Approved Social Posts via Buffer
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'social-media-posts/**'
-      - 'posts/**'
+  schedule:
+    # Runs daily at 10:00 AM IST (04:30 AM UTC)
+    - cron: '30 4 * * *'
   workflow_dispatch:
     inputs:
       project:
@@ -14,7 +11,11 @@ on:
         required: false
         type: string
       post_path:
-        description: 'Optional post path (e.g. posts/vineforce/2026/2026-12/2026-12-21-promo/post.md)'
+        description: 'Optional post path (e.g. social-media-posts/2026/December/28-12-2026/post-content.md)'
+        required: false
+        type: string
+      date:
+        description: 'Optional IST date filter in DD-MM-YYYY (e.g. 28-12-2026)'
         required: false
         type: string
       verify_only:
@@ -111,14 +112,14 @@ jobs:
 
       - name: Detect pending social posts
         id: detect
-        if: github.event_name == 'push' && inputs.verify_only != true
+        if: github.event_name == 'schedule'
         env:
           ACTIVE_PROJECT: ${{ steps.accounts.outputs.active_project }}
-        run: node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" --base "${{ github.event.before }}" --head "${{ github.sha }}" --check-only
+        run: node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" --today-ist --check-only
 
   publish:
     needs: prepare
-    if: github.actor != 'github-actions[bot]' && (github.event_name != 'push' || needs.prepare.outputs.has_new == 'true' || inputs.verify_only == true || inputs.dry_run == true)
+    if: github.actor != 'github-actions[bot]' && (github.event_name != 'schedule' || needs.prepare.outputs.has_new == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -145,6 +146,7 @@ jobs:
           BUFFER_ACCESS_TOKEN: ${{ secrets[matrix.account == 'DEFAULT' && 'BUFFER_ACCESS_TOKEN' || format('BUFFER_ACCESS_TOKEN_{0}', matrix.account)] }}
           BUFFER_PROFILE_IDS: ${{ secrets[matrix.account == 'DEFAULT' && 'BUFFER_PROFILE_IDS' || format('BUFFER_PROFILE_IDS_{0}', matrix.account)] }}
           INPUT_POST_PATH: ${{ inputs.post_path }}
+          INPUT_DATE: ${{ inputs.date }}
         run: |
           DRY_FLAG=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -154,8 +156,10 @@ jobs:
             node scripts/publish-social-posts.mjs --verify-buffer
           elif [ -n "$INPUT_POST_PATH" ]; then
             node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" --post "$INPUT_POST_PATH" $DRY_FLAG
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" --base "${{ github.event.before }}" --head "${{ github.sha }}" $DRY_FLAG
+          elif [ -n "$INPUT_DATE" ]; then
+            node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" --date "$INPUT_DATE" $DRY_FLAG
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" --today-ist $DRY_FLAG
           else
             node scripts/publish-social-posts.mjs --project "$ACTIVE_PROJECT" $DRY_FLAG
           fi

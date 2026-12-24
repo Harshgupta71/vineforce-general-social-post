@@ -31,12 +31,22 @@ function getArgValue(argv, flag) {
   return idx !== -1 && idx + 1 < argv.length ? argv[idx + 1] : null;
 }
 
+function getTodayIstDdMmYyyy() {
+  const ist = new Date(Date.now() + 330 * 60 * 1000);
+  const dd = String(ist.getUTCDate()).padStart(2, '0');
+  const mm = String(ist.getUTCMonth() + 1).padStart(2, '0');
+  const yyyy = ist.getUTCFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+}
+
 function parseArgs(argv) {
+  const explicitDate = getArgValue(argv, '--date');
   return {
     dryRun: argv.includes('--dry-run'),
     verifyBuffer: argv.includes('--verify-buffer'),
     checkOnly: argv.includes('--check-only'),
     targetPost: getArgValue(argv, '--post'),
+    targetDate: explicitDate || (argv.includes('--today-ist') ? getTodayIstDdMmYyyy() : null),
     baseRef: getArgValue(argv, '--base'),
     headRef: getArgValue(argv, '--head') || 'HEAD',
     accountName: (getArgValue(argv, '--account') || process.env.BUFFER_ACCOUNT_NAME || 'DEFAULT').trim(),
@@ -167,6 +177,7 @@ function loadPost(filePath) {
     linkUrl: fm.link_url || '',
     media,
     status: fm.status || 'draft',
+    postDate: ddMm ? `${ddMm.day}-${ddMm.month}-${ddMm.year}` : '',
     createdDate: fm.created_date || isoDate,
     captions: sections,
   };
@@ -268,7 +279,11 @@ async function main() {
     files = walkPostFiles();
   }
 
-  const posts = files.map(loadPost);
+  let posts = files.map(loadPost);
+  if (opts.targetDate && !opts.targetPost) {
+    posts = posts.filter((p) => p.postDate === opts.targetDate);
+    console.log(`Filtered posts for IST date ${opts.targetDate}: ${posts.length} matching post(s).`);
+  }
 
   if (opts.checkOnly) {
     const pending = posts.filter((p) => {
