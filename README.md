@@ -44,6 +44,7 @@ vineforce-general-social-post/
 │   ├── publish-social-posts.mjs    # Buffer publishing & index/status updater
 │   └── validate-posts.mjs          # PR validation script
 ├── templates/post-template.md      # Standard post bundle template
+├── social-media-topics.md          # Manual weekly topics & custom instructions table
 └── CLAUDE.md                       # Claude instructions
 ```
 
@@ -78,8 +79,12 @@ posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
 
 ## Task 3 – Claude Content Generation & Sequential PR Workflow
 
-- **Anti-Repetition Check:** Before drafting, Claude inspects `index/social-index.json` and open PRs (`gh pr list --state open`).
-- **Sequential Stacked Branching (`N` Posts per Batch):**
+- **Weekly Execution Order (Exact 7 Posts/Week):**
+  1. **Manual Topics (`social-media-topics.md`):** Claims `Status: planned` rows first (prioritized by date & `High → Medium → Low`).
+  2. **Upcoming Festivals & Occasions:** Researches upcoming 7-day festivals/occasions and adds festival posts (counted toward the 7-post weekly total).
+  3. **Weekly Repetition Check:** Inspects `index/social-index.json`, open PRs, and current week's topics so no feature/topic is repeated within the same week.
+  4. **Brand-Weighted Generation:** Fills remaining slots up to **exactly 7 posts** using `.claude/skills/vineforce-teams-social-media/SKILL.md` (prioritized) and `.claude/skills/vineforce-social-media/SKILL.md` (occasional company updates).
+- **Sequential Stacked Branching (`N = 7` Posts per Week):**
   1. **Branch 1** (`social/<YYYY-MM-DD>-1-<slug>`) is cut from `origin/main` → adds Post 1 bundle → opens **PR #1** targeting `main`.
   2. **Branch 2** (`social/<YYYY-MM-DD>-2-<slug>`) is cut from **Branch 1** → adds Post 2 bundle → opens **PR #2** (*"Depends on PR #1; merge after it"*).
   3. **Branch 3..N** continue sequentially from the previous branch.

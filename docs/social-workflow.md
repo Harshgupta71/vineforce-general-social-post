@@ -3,7 +3,8 @@
 Use this workflow when asked to create scheduled or manual general social media post PRs in `Vineforce/vineforce-general-social-post`.
 
 ## Configuration
-- **`POSTS_PER_RUN`: `3`** — Number of general social media posts to generate per scheduled run across distinct categories.
+- **`POSTS_PER_RUN`: `7`** — Exact total number of general social media posts to generate per weekly run (including manual topics and festival posts). Never generate more than 7 posts in a week.
+- **Brand Mix:** Prioritize **Vineforce Teams** (`vineforce-teams`) content; include **Vineforce** (`vineforce`, `job`, etc.) company posts occasionally at a lower frequency.
 
 ## Brand Skills & Design Rules (Mandatory)
 Before drafting, read:
@@ -12,34 +13,45 @@ Before drafting, read:
   - **Vineforce Teams:** `.claude/skills/vineforce-teams-social-media/SKILL.md`
   - **Vineforce:** `.claude/skills/vineforce-social-media/SKILL.md`
 
-## Categories & Bundle Format
-Pick distinct categories across `vineforce`, `vineforce-teams`, `job`, `educational`, `festival`, and `promotional`.
+---
 
-Store each post's complete content and creative image together:
-```text
-posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/
-├── post.md          # Complete metadata, headline, description, CTA, hashtags & captions
-└── creative.png     # Branded creative image
-```
+## Required Scheduler Execution Order (Exact Sequence)
 
-If a genuine screenshot/photo is not supplied, generate `creative.png` using:
-```bash
-npm install --no-audit --no-fund && node scripts/create-creative.mjs --post posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md
-```
+Every weekly scheduler run **must** follow these steps in order:
 
-## Strict Rules
-1. **Never push directly to `main`.** Every new post must go through a Pull Request.
-2. **Never merge, approve, or force-push PRs.** A human reviews and merges PRs in order.
-3. **Avoid repetitive content & duplicate runs:** Read `index/social-index.json`, open PRs (`gh pr list --state open`), and remote branches (`git ls-remote --heads origin "refs/heads/social/*"`) before creating posts.
-4. **Required post fields (from `templates/post-template.md`):**
-   - `target_accounts: [PROJECT]`
-   - `target_platforms`: include all 6 platforms (`linkedin`, `x`, `facebook`, `threads`, `bluesky`, `mastodon`) with a tailored caption for each (never omit `bluesky` or `x`)
-   - `publish_mode: direct` (unless a specific future `scheduled_at` UTC time is requested)
-   - `headline`, `description`, `cta`, `hashtags`, `media: ["./creative.png"]`
+1. **Manual Topic File Verification (`social-media-topics.md`):**
+   - Read `social-media-topics.md` first.
+   - Claim any rows with `Status: planned` (prioritizing rows whose `Date` falls in the upcoming 7-day target week, ordered `High` → `Medium` → `Low`), up to `7` total posts.
+   - Follow the exact topic, brand, category, and caption/specific instructions written in that row.
+   - On that post's PR branch, update the row's `Status` from `planned` to `PR-created`.
 
-## Sequential Stacked Branching (`POSTS_PER_RUN = 3`)
-1. Run `git fetch origin`.
-2. Branch 1 (`social/<YYYY-MM-DD>-1-<slug>`) is cut from `origin/main` → add Post 1 bundle (`post.md` + `creative.png`) → run `node scripts/validate-posts.mjs` → commit once → push → open **PR #1** targeting `main`.
-3. Branch 2 (`social/<YYYY-MM-DD>-2-<slug>`) is cut from **Branch 1** → add Post 2 bundle → validate → commit → push → open **PR #2** targeting `main` (*"Depends on PR #1; merge after it"*).
-4. Branch 3 (`social/<YYYY-MM-DD>-3-<slug>`) is cut from **Branch 2** → add Post 3 bundle → validate → commit → push → open **PR #3** targeting `main` (*"Depends on PR #2; merge after it"*).
-5. Human reviewers merge **PR #1 → PR #2 → PR #3** one by one using **Create a merge commit**.
+2. **Upcoming Festival & Special Occasion Verification:**
+   - Research upcoming festivals, holidays, and important occasions online for the upcoming 7-day target week (for example, New Year, Republic Day, Diwali, Christmas).
+   - If a festival or special occasion falls in the target week (and is not already covered by a manual row in Step 1), create a dedicated festival post for Vineforce and/or Vineforce Teams (`category: festival`).
+   - Count festival posts toward the **7** weekly posts (for example: `1 festival + 6 regular = 7 total`).
+
+3. **Weekly Topic Repetition Prevention:**
+   - Check `index/social-index.json`, open PRs (`gh pr list --state open`), remote branches (`git ls-remote --heads origin "refs/heads/social/*"`), and all posts already selected for the current week.
+   - **Duplicate-run guard:** If remote branches for today's UTC run date (`refs/heads/social/<YYYY-MM-DD>-*`) already exist, stop and report that today's batch already exists.
+   - Never repeat the same feature, topic, or content angle within the same week (for example, if an Idle Detection post is already created/queued this week, do not create another Idle Detection post that week).
+
+4. **Generate Remaining Posts (Exact Weekly Total = 7):**
+   - Fill `7 - (manual_count + festival_count)` remaining slots using `.claude/skills/vineforce-teams-social-media/SKILL.md` (primary focus) and `.claude/skills/vineforce-social-media/SKILL.md` (occasional company updates).
+   - Maintain variety across features, educational tips, promotional angles, and company/hiring updates.
+
+5. **Draft Each Post Bundle (`posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/`):**
+   - Create `post.md` from `templates/post-template.md` with:
+     - `target_accounts: [PROJECT]`
+     - `target_platforms`: all 6 platforms (`linkedin`, `x`, `facebook`, `threads`, `bluesky`, `mastodon`) with a tailored caption for each (never omit `bluesky` or `x`)
+     - `publish_mode: direct` (unless a specific future `scheduled_at` UTC time is requested)
+     - `headline`, `description`, `cta`, `hashtags`, `media: ["./creative.png"]`
+   - Generate `creative.png` (if a genuine screenshot/photo is not supplied):
+     ```bash
+     npm install --no-audit --no-fund && node scripts/create-creative.mjs --post posts/<category>/<YYYY>/<YYYY-MM>/<YYYY-MM-DD>-<slug>/post.md
+     ```
+
+6. **Sequential Stacked Branching (`origin/main` → Branch 1 → ... → Branch 7):**
+   - Never push directly to `main`, and never merge, approve, or force-push PRs.
+   - Branch `i` (`social/<YYYY-MM-DD>-<i>-<slug>`) is cut from `origin/main` (for `i = 1`) or Branch `i - 1` (for `i > 1`).
+   - Run `node scripts/validate-posts.mjs` on each branch, commit once, push, and open a ready-for-review PR targeting `main` (for `i > 1`, note `"Depends on #<prev>; merge after it"`).
+   - Human reviewers merge **PR #1 → ... → PR #7** in order using **Create a merge commit**.
