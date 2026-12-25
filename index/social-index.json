@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:53:29.383Z",
+  "updatedAt": "2026-12-25T04:26:46.725Z",
   "posts": {
     "social-media-posts/2026/December/21-12-2026/post-content.md": {
       "file": "social-media-posts/2026/December/21-12-2026/post-content.md",
@@ -231,8 +231,8 @@
           },
           "x": {
             "status": "failed",
-            "attempts": 2,
-            "lastAttemptAt": "2026-12-24T23:53:29.149Z",
+            "attempts": 3,
+            "lastAttemptAt": "2026-12-25T04:26:46.524Z",
             "error": "Buffer publish error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
           },
           "facebook": {
@@ -247,8 +247,8 @@
           },
           "bluesky": {
             "status": "failed",
-            "attempts": 2,
-            "lastAttemptAt": "2026-12-24T23:53:29.380Z",
+            "attempts": 3,
+            "lastAttemptAt": "2026-12-25T04:26:46.720Z",
             "error": "Buffer publish error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
           },
           "mastodon": {
