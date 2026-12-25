@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:43:54.273Z",
+  "updatedAt": "2026-12-25T18:16:30.136Z",
   "posts": {
     "social-media-posts/2026/December/21-12-2026/post-content.md": {
       "file": "social-media-posts/2026/December/21-12-2026/post-content.md",
@@ -221,7 +221,7 @@
         "bluesky",
         "mastodon"
       ],
-      "status": "failed",
+      "status": "partial",
       "accounts": {
         "DEFAULT": {
           "linkedin": {
@@ -230,10 +230,11 @@
             "error": "Profile not connected in Buffer"
           },
           "x": {
-            "status": "failed",
-            "attempts": 4,
-            "lastAttemptAt": "2026-12-25T11:43:53.995Z",
-            "error": "Buffer publish error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
+            "status": "posted",
+            "postId": "6b2eb2fab153ef714d44d11e",
+            "mode": "direct",
+            "postedAt": "2026-12-25T18:16:27.853Z",
+            "attempts": 5
           },
           "facebook": {
             "status": "pending",
@@ -246,10 +247,11 @@
             "error": "Profile not connected in Buffer"
           },
           "bluesky": {
-            "status": "failed",
-            "attempts": 4,
-            "lastAttemptAt": "2026-12-25T11:43:54.267Z",
-            "error": "Buffer publish error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
+            "status": "posted",
+            "postId": "6b2eb2fc2b0a871074ea8539",
+            "mode": "direct",
+            "postedAt": "2026-12-25T18:16:30.132Z",
+            "attempts": 5
           },
           "mastodon": {
             "status": "pending",
