@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:16:30.136Z",
+  "updatedAt": "2026-12-25T23:07:58.792Z",
   "posts": {
     "social-media-posts/2026/December/21-12-2026/post-content.md": {
       "file": "social-media-posts/2026/December/21-12-2026/post-content.md",
@@ -252,6 +252,76 @@
             "mode": "direct",
             "postedAt": "2026-12-25T18:16:30.132Z",
             "attempts": 5
+          },
+          "mastodon": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          }
+        }
+      }
+    },
+    "social-media-posts/2026/December/26-12-2026/post-content.md": {
+      "file": "social-media-posts/2026/December/26-12-2026/post-content.md",
+      "title": "Year-End Review of Where Team Hours Went",
+      "headline": "Where did your team's hours actually go this year?",
+      "category": "vineforce-teams",
+      "subcategory": "year-end-review",
+      "cta": "Review your year",
+      "hashtags": [
+        "#VineforceTeams",
+        "#EmployeeTimeTracking",
+        "#WorkforceManagement",
+        "#FutureOfWork"
+      ],
+      "media": [
+        "https://raw.githubusercontent.com/Vineforce/vineforce-general-social-post/main/social-media-posts/2026/December/26-12-2026/26-12-2026.png"
+      ],
+      "createdDate": "2026-12-24",
+      "publishMode": "direct",
+      "scheduledAt": "",
+      "targetAccounts": [
+        "PROJECT"
+      ],
+      "targetPlatforms": [
+        "linkedin",
+        "x",
+        "facebook",
+        "threads",
+        "bluesky",
+        "mastodon"
+      ],
+      "status": "partial",
+      "accounts": {
+        "DEFAULT": {
+          "linkedin": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "x": {
+            "status": "posted",
+            "postId": "6b2ef74b9150bd720a70204e",
+            "mode": "direct",
+            "postedAt": "2026-12-25T23:07:57.021Z",
+            "attempts": 1
+          },
+          "facebook": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "threads": {
+            "status": "pending",
+            "attempts": 0,
+            "error": "Profile not connected in Buffer"
+          },
+          "bluesky": {
+            "status": "posted",
+            "postId": "6b2ef74d6a8dfd2bf7f8617e",
+            "mode": "direct",
+            "postedAt": "2026-12-25T23:07:58.568Z",
+            "attempts": 1
           },
           "mastodon": {
             "status": "pending",
